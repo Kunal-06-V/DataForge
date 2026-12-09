@@ -1,5 +1,7 @@
 # Deployment
 
+See the [Vercel and Render free deployment](managed-deployment.md) for the preconfigured hosted architecture.
+
 A DataForge release needs a frontend, FastAPI, PostgreSQL, Redis, a Celery worker, one Celery Beat scheduler, and persistent file storage.
 
 ## HTTPS on a Docker host

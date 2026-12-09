@@ -4,6 +4,7 @@ import json
 import secrets
 from dataclasses import dataclass
 from datetime import timedelta
+from threading import BoundedSemaphore
 from uuid import UUID
 
 import jwt
@@ -20,6 +21,7 @@ from app.core.db import aware, db_session, now
 from app.models import ApiKey, AuditLog, AuthSession, User, WorkspaceMember
 
 password_hasher = PasswordHasher()
+password_slots = BoundedSemaphore(2)
 _dummy_hash = password_hasher.hash(secrets.token_urlsafe(32))
 roles = {"Viewer": 1, "Analyst": 2, "Data Engineer": 3, "Admin": 4, "Owner": 5}
 bearer = HTTPBearer(auto_error=False)
@@ -28,12 +30,14 @@ db_dep = Depends(db_session)
 
 
 def hash_password(password: str) -> str:
-    return password_hasher.hash(password)
+    with password_slots:
+        return password_hasher.hash(password)
 
 
 def valid_password(password: str, expected: str | None) -> bool:
     try:
-        return password_hasher.verify(expected or _dummy_hash, password) and expected is not None
+        with password_slots:
+            return password_hasher.verify(expected or _dummy_hash, password) and expected is not None
     except (VerificationError, InvalidHashError):
         return False
 

@@ -23,6 +23,12 @@ class Base(DeclarativeBase):
 def engine():
     url = settings().sqlalchemy_url
     options = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}
+    if url.startswith("postgresql+psycopg:") and settings().app_env == "production":
+        options.update(
+            connect_args={"connect_timeout": 8, "prepare_threshold": None},
+            pool_size=3, max_overflow=3, pool_timeout=10, pool_recycle=300,
+            hide_parameters=True,
+        )
     database = create_engine(url, pool_pre_ping=True, **options)
     if url.startswith("sqlite"):
         @event.listens_for(database, "connect")

@@ -6,7 +6,7 @@ from fastapi import APIRouter, BackgroundTasks, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.datasets import attachment
+from app.api.datasets import attachment, temporary_download
 from app.core.db import now
 from app.core.security import access, audit, db_dep, scoped
 from app.models import AuditLog, Dataset, Pipeline, PipelineRun, ProcessingJob, QualityReport, Report
@@ -104,3 +104,9 @@ def generate(workspace_id: UUID, data: ReportInput, tasks: BackgroundTasks, db: 
 def download(workspace_id: UUID, report_id: UUID, db: Session = db_dep, _principal=read):
     item = scoped(db, Report, workspace_id, report_id)
     return attachment(item.storage_key, f"{item.name}.{item.format}", item.format)
+
+
+@router.get("/reports/{report_id}/download-link")
+def signed_download(workspace_id: UUID, report_id: UUID, db: Session = db_dep, _principal=read):
+    item = scoped(db, Report, workspace_id, report_id)
+    return temporary_download(item.storage_key, f"{item.name}.{item.format}")

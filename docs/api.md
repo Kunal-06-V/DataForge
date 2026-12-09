@@ -29,4 +29,6 @@ Workspace Owners and Admins can issue API keys. The key is displayed once and is
 
 Async endpoints return HTTP 202. Poll the job until it reaches `success`, `failed`, or `cancelled`. Output dataset or report IDs appear in the successful result.
 
+On S3-backed deployments, request a workspace-authorized `/datasets/{id}/download-link` or `/reports/{id}/download-link` for a two-minute download URL. Keep this bearer URL private until it expires.
+
 Calculated fields use expressions such as `quantity * price` or `round(col("Order amount"), 2)`. Supported functions include `abs`, `round`, `min`, `max`, `sqrt`, `ceil`, and `floor`.

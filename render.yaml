@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: dataforge-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python -m app.production
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: QUEUE_MODE
+        value: database
+      - key: MAX_UPLOAD_MB
+        value: "4"
+      - key: MAX_EXPANDED_MB
+        value: "32"
+      - key: S3_BUCKET
+        value: dataforge-uploads
+      - key: AWS_REGION
+        value: ap-southeast-1
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CREDENTIAL_SECRET
+        generateValue: true
+      - key: PUBLIC_APP_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: ""
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false

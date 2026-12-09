@@ -7,7 +7,7 @@ from urllib.parse import quote
 from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
@@ -33,6 +33,20 @@ media_types = {
 def attachment(key: str, filename: str, format: str):
     return StreamingResponse(storage.chunks(key), media_type=media_types.get(format, "application/pdf" if format == "pdf" else "application/octet-stream"),
                              headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(filename, safe='')}"})
+
+
+def temporary_download(key: str, filename: str):
+    if not settings().s3_bucket:
+        raise HTTPException(409, "Use the authenticated download endpoint for local file storage")
+    try:
+        metadata = storage.object_metadata(key)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, "Stored file not found") from exc
+    expires_in = 120
+    return JSONResponse({
+        "url": storage.download_url(key, filename, expires_in),
+        "expires_in": expires_in, "size_bytes": metadata["size_bytes"],
+    }, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
 
 @router.get("")
@@ -120,6 +134,12 @@ def preview(
 def download(workspace_id: UUID, dataset_id: UUID, db: Session = db_dep, _principal=read):
     item = ready(scoped(db, Dataset, workspace_id, dataset_id))
     return attachment(item.storage_key, item.filename, item.format)
+
+
+@router.get("/{dataset_id}/download-link")
+def signed_download(workspace_id: UUID, dataset_id: UUID, db: Session = db_dep, _principal=read):
+    item = ready(scoped(db, Dataset, workspace_id, dataset_id))
+    return temporary_download(item.storage_key, item.filename)
 
 
 @router.get("/{dataset_id}/history")

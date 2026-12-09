@@ -86,6 +86,10 @@ Swagger UI is at `/api/docs`, ReDoc at `/api/redoc`, and the OpenAPI schema at `
 
 The [Stitch references](design/stitch_dataforge_enterprise_data_platform) include the overview, dataset inspector, pipeline builder, quality dashboard, reports, and settings.
 
+## Hosted deployment
+
+See the [Vercel and Render deployment guide](docs/managed-deployment.md).
+
 ## Known limitations
 
 - XLSX reads the first worksheet. JSON ingestion expects a top-level array of record objects.

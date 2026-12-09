@@ -14,3 +14,14 @@ test-results/
 var/
 .DS_Store
 celerybeat-schedule*
+
+.vercel/
+.neon/
+.render/
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.p12
+*.pfx

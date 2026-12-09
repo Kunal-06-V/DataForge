@@ -41,6 +41,10 @@ def submit(db, workspace_id, kind, label, payload):
 
 
 def dispatch(job_id):
+    if settings().queue_mode == "database":
+        from app.workers.database import wake_worker
+        wake_worker()
+        return
     if settings().app_env == "test":
         execute(job_id)
         return
@@ -59,15 +63,21 @@ def dispatch(job_id):
 
 
 class JobContext:
-    def __init__(self, job, directory):
+    def __init__(self, job, directory, stop=None, timeout=None):
         self.id = job.id
         self.workspace_id = job.workspace_id
         self.directory = directory
         self.published = []
         self.last_check = 0.0
+        self.stop = stop
+        self.deadline = monotonic() + timeout if timeout else None
 
     def check(self, _records=0, *, force=False):
         timestamp = monotonic()
+        if self.stop is not None and self.stop.is_set():
+            raise DataError("Worker stopped before processing completed. Retry this job.")
+        if self.deadline and timestamp >= self.deadline:
+            raise DataError("Job exceeded its time limit")
         if not force and timestamp - self.last_check < 0.75:
             return
         self.last_check = timestamp
@@ -158,7 +168,7 @@ def finish_failed(job_id, status, message):
         db.commit()
 
 
-def execute(job_id):
+def execute(job_id, *, stop=None, timeout=None):
     job_id = UUID(str(job_id))
     with session() as db:
         job = db.scalar(select(ProcessingJob).where(ProcessingJob.id == job_id).with_for_update())
@@ -168,11 +178,12 @@ def execute(job_id):
         job.attempts += 1
         db.commit()
     with TemporaryDirectory(prefix="dataforge-job-") as directory:
-        ctx = JobContext(job, Path(directory))
+        ctx = JobContext(job, Path(directory), stop, timeout)
         try:
             with session() as db:
                 current = db.get(ProcessingJob, job_id)
                 result, records = perform(db, ctx, current)
+                ctx.check(force=True)
                 final = db.scalar(
                     select(ProcessingJob).where(ProcessingJob.id == job_id)
                     .with_for_update().execution_options(populate_existing=True)
@@ -196,18 +207,23 @@ def execute(job_id):
             finish_failed(job_id, "failed", "Processing failed. Review the dataset and job configuration.")
 
 
-def reconcile():
-    timestamp = now()
+def reconcile_stale(max_age):
     with session() as db:
         stale = list(db.scalars(select(ProcessingJob.id).where(
-            ProcessingJob.status == "running", ProcessingJob.started_at < timestamp - timedelta(minutes=32)
+            ProcessingJob.status == "running", ProcessingJob.started_at < now() - max_age
         ).limit(50)))
+    for job_id in stale:
+        finish_failed(job_id, "failed", "Worker stopped before processing completed")
+
+
+def reconcile():
+    reconcile_stale(timedelta(minutes=32))
+    timestamp = now()
+    with session() as db:
         pending = list(db.scalars(select(ProcessingJob.id).where(
             ProcessingJob.status == "pending", ProcessingJob.cancel_requested.is_(False),
             (ProcessingJob.dispatch_at.is_(None) & (ProcessingJob.created_at < timestamp - timedelta(seconds=15)))
             | (ProcessingJob.dispatch_at < timestamp - timedelta(minutes=5)),
         ).limit(50)))
-    for job_id in stale:
-        finish_failed(job_id, "failed", "Worker stopped before processing completed")
     for job_id in pending:
         dispatch(job_id)

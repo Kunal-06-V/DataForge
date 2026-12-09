@@ -1,4 +1,5 @@
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -14,10 +15,27 @@ from app.core.config import settings
 from app.core.db import engine
 from app.core.middleware import RequestLimits
 from app.engines.tabular import DataError
+from app.workers.database import DatabaseWorker
 
 logger = logging.getLogger(__name__)
 config = settings()
+
+
+@asynccontextmanager
+async def lifespan(application):
+    worker = DatabaseWorker(config.database_job_timeout_seconds) if config.queue_mode == "database" else None
+    application.state.database_worker = worker
+    if worker:
+        worker.start()
+    try:
+        yield
+    finally:
+        if worker:
+            worker.close()
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="DataForge API", version="1.0.0",
     description="Workspace-scoped ETL. Authenticate with a bearer access token or a scoped X-API-Key.",
     docs_url="/api/docs", redoc_url="/api/redoc", openapi_url="/api/openapi.json",
@@ -53,14 +71,17 @@ async def server_error(_request: Request, exc: Exception):
 
 @app.get("/health", tags=["System"])
 @app.get("/api/health", include_in_schema=False)
-def health():
+def health(request: Request):
     try:
         with engine().connect() as connection:
             connection.execute(text("SELECT 1"))
         database = "ok"
     except SQLAlchemyError:
         database = "unavailable"
-    if config.app_env == "test":
+    if config.queue_mode == "database":
+        runner = getattr(request.app.state, "database_worker", None)
+        worker = "ok" if runner and runner.alive else "unavailable"
+    elif config.app_env == "test":
         worker = "inline"
     else:
         try:
@@ -70,4 +91,4 @@ def health():
             worker = "unavailable"
     status = 200 if database == "ok" else 503
     return JSONResponse({"status": "ok" if status == 200 else "unavailable",
-                         "database": database, "worker": worker}, status_code=status)
+                         "database": database, "worker": worker, "queue_mode": config.queue_mode}, status_code=status)

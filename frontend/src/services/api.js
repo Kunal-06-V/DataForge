@@ -17,7 +17,7 @@ export function setSession(session) {
 export function refreshSession() {
   if (!inFlight) {
     const start = generation
-    const refresh = () => authClient.post('/auth/refresh')
+    const refresh = () => authClient.post('/auth/refresh', undefined, { timeout: 90000 })
     const request = navigator.locks?.request ? navigator.locks.request('dataforge-session', refresh) : refresh()
     inFlight = request.then(({ data }) => {
       if (generation === start) setSession(data)
@@ -46,7 +46,7 @@ api.interceptors.response.use(response => response, async error => {
 })
 
 export async function authenticate(path, values) {
-  const { data } = await authClient.post('/auth/' + path, values)
+  const { data } = await authClient.post('/auth/' + path, values, { timeout: 90000 })
   setSession(data)
 }
 
