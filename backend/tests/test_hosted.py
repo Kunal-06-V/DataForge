@@ -16,6 +16,7 @@ def test_hosted_tls_and_storage_configuration():
         "redis_url": "rediss://example.invalid:6379/0",
         "s3_bucket": "dataforge-uploads",
         "aws_endpoint_url_s3": "https://storage.example.invalid",
+        "aws_access_key_id": "sample-access", "aws_secret_access_key": "sample-secret",
     }
     config = Settings(_env_file=None, **values)
     assert config.redis_url.endswith("?ssl_cert_reqs=required")

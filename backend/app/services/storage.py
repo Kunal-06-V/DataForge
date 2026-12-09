@@ -15,6 +15,15 @@ def object_store(endpoint: str, region: str):
     import boto3
     from botocore.config import Config
 
+    credentials = settings()
+    access_key = credentials.aws_access_key_id.get_secret_value()
+    secret_key = credentials.aws_secret_access_key.get_secret_value()
+    auth = {}
+    if access_key and secret_key:
+        auth = {
+            "aws_access_key_id": access_key, "aws_secret_access_key": secret_key,
+            "aws_session_token": credentials.aws_session_token.get_secret_value() or None,
+        }
     return boto3.client(
         "s3", endpoint_url=endpoint or None, region_name=region,
         config=Config(
@@ -24,6 +33,7 @@ def object_store(endpoint: str, region: str):
             response_checksum_validation="when_required",
             connect_timeout=5, read_timeout=30, retries={"max_attempts": 2},
         ),
+        **auth,
     )
 
 
