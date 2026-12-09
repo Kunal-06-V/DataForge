@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataForge — Documentation &amp; API Reference</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#635BFF',
+        'brand-secondary': '#4338CA',
+        'primary-tint': '#F2EFFF',
+        'primary-tint-hover': '#E2DFFF',
+        'on-primary-tint': '#1D00A5',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#472A00',
+        'danger': '#DC2626',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+        'info': '#2563EB',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'light-primary': '#4C42E9',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#4338CA',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Sidebar -->
+  <aside class="hidden lg:flex w-64 min-h-[1024px] bg-light-surface border-r border-border flex-col justify-between shrink-0 sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="p-lg border-b border-border flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-brand-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">hub</span></div>
+        <div>
+          <div class="font-title text-title-sm text-light-on-surface">DataForge</div>
+          <div class="font-label text-label-md text-light-on-surface-muted">Enterprise ETL</div>
+        </div>
+      </div>
+      <nav aria-label="System Navigation" class="p-md flex flex-col gap-lg">
+        <div>
+          <div class="px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">System</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="showToast(&#39;Navigating to API Keys&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">key</span><span>API Keys</span></button></li>
+            <li><button type="button" onclick="showToast(&#39;Navigating to Team Management&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">group</span><span>Team Management</span></button></li>
+            <li><button type="button" onclick="showToast(&#39;Navigating to Settings&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">settings</span><span>Settings</span></button></li>
+            <li><button type="button" class="w-full flex items-center gap-md px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">menu_book</span><span>Documentation</span></button></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="p-md border-t border-border flex items-center gap-md">
+      <div class="w-8 h-8 rounded-full bg-brand-secondary text-light-on-primary flex items-center justify-center font-label text-label-md">AC</div>
+      <div>
+        <div class="font-label text-label-md text-light-on-surface">Alex Chen</div>
+        <div class="font-body text-body-sm text-light-on-surface-muted">Lead Data Engineer</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-border px-xl flex items-center justify-between gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm">
+        <span class="text-light-on-surface-muted">System</span>
+        <span class="material-symbols-outlined text-[16px] text-light-on-surface-muted">chevron_right</span>
+        <span class="font-label text-label-md text-light-on-surface">Documentation &amp; API Reference</span>
+      </nav>
+      <span class="px-sm py-xs rounded-full bg-primary-tint text-on-primary-tint font-mono text-mono-sm">API v2.4</span>
+    </header>
+
+    <main class="flex-1 p-xl pb-24 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl">
+      <!-- Endpoint Index -->
+      <aside class="lg:col-span-4 bg-light-surface border border-border rounded-md p-lg h-fit flex flex-col gap-xs">
+        <div class="px-sm py-xs font-label text-label-sm text-light-on-surface-muted uppercase">API Endpoints</div>
+        <button type="button" onclick="selectDoc(&#39;auth&#39;, this)" class="doc-nav text-left px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-md cursor-pointer">Authentication</button>
+        <button type="button" onclick="selectDoc(&#39;upload&#39;, this)" class="doc-nav text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Dataset Upload API</button>
+        <button type="button" onclick="selectDoc(&#39;retrieve&#39;, this)" class="doc-nav text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Dataset Retrieval API</button>
+        <button type="button" onclick="selectDoc(&#39;execute&#39;, this)" class="doc-nav text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Pipeline Execution API</button>
+        <button type="button" onclick="selectDoc(&#39;status&#39;, this)" class="doc-nav text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Pipeline Status API</button>
+      </aside>
+
+      <!-- Endpoint Detail -->
+      <section class="lg:col-span-8 flex flex-col gap-lg">
+        <div class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <h1 id="doc-title" class="font-headline text-headline-lg text-light-on-surface">Authentication</h1>
+            <span id="doc-method" class="px-sm py-xs rounded bg-success-container text-on-success-container font-mono text-mono-sm">BEARER TOKEN</span>
+          </div>
+          <p id="doc-desc" class="font-body text-body-md text-light-on-surface-muted">Authenticate every request to the DataForge REST API using a workspace-scoped Bearer token in the Authorization header.</p>
+
+          <div class="flex items-center justify-between pt-sm">
+            <span class="font-label text-label-md text-light-on-surface">Request Example</span>
+            <button type="button" onclick="copySnippet()" class="px-sm py-xs rounded border border-border bg-light-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">Copy</button>
+          </div>
+          <pre id="doc-code" class="p-lg rounded bg-light-background border border-border font-mono text-mono-sm overflow-x-auto leading-relaxed">curl -X GET https://api.dataforge.io/v2/workspaces/current \
+  -H &#34;Authorization: Bearer df_live_8a2f91c4e0...&#34; \
+  -H &#34;Accept: application/json&#34;</pre>
+
+          <div class="flex items-center justify-between pt-sm">
+            <span class="font-label text-label-md text-light-on-surface">Sample Response (200 OK)</span>
+            <button type="button" onclick="showToast(&#39;Test request returned 200 OK in 42ms&#39;)" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Send Test Request</button>
+          </div>
+          <pre id="doc-resp" class="p-lg rounded bg-light-background border border-border font-mono text-mono-sm overflow-x-auto leading-relaxed">{
+  &#34;workspace_id&#34;: &#34;ws_acme_prod&#34;,
+  &#34;name&#34;: &#34;Acme Production&#34;,
+  &#34;region&#34;: &#34;us-west-2&#34;,
+  &#34;status&#34;: &#34;active&#34;
+}</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-sm"></div>
+
+  <script>
+    const docs = {
+      auth: {
+        title: 'Authentication',
+        method: 'BEARER TOKEN',
+        desc: 'Authenticate every request to the DataForge REST API using a workspace-scoped Bearer token in the Authorization header.',
+        code: `curl -X GET https://api.dataforge.io/v2/workspaces/current \\\n  -H "Authorization: Bearer df_live_8a2f91c4e0..." \\\n  -H "Accept: application/json"`,
+        resp: `{\n  "workspace_id": "ws_acme_prod",\n  "name": "Acme Production",\n  "region": "us-west-2",\n  "status": "active"\n}`
+      },
+      upload: {
+        title: 'Dataset Upload API',
+        method: 'POST /v2/datasets/upload',
+        desc: 'Upload a CSV, XLSX, or JSON file via multipart form-data to create or update a workspace dataset.',
+        code: `curl -X POST https://api.dataforge.io/v2/datasets/upload \\\n  -H "Authorization: Bearer df_live_8a2f91c4e0..." \\\n  -F "file=@crm_customers_q4.csv" \\\n  -F "name=crm_customers_q4"`,
+        resp: `{\n  "dataset_id": "ds_90412",\n  "records_detected": 142880,\n  "columns": 18,\n  "status": "ready"\n}`
+      },
+      retrieve: {
+        title: 'Dataset Retrieval API',
+        method: 'GET /v2/datasets/{id}',
+        desc: 'Fetch dataset metadata, schema definitions, quality score, and paginated preview rows.',
+        code: `curl -X GET https://api.dataforge.io/v2/datasets/ds_90412 \\\n  -H "Authorization: Bearer df_live_8a2f91c4e0..."`,
+        resp: `{\n  "dataset_id": "ds_90412",\n  "name": "crm_customers_q4.csv",\n  "quality_score": 98.4,\n  "records": 142880\n}`
+      },
+      execute: {
+        title: 'Pipeline Execution API',
+        method: 'POST /v2/pipelines/{id}/runs',
+        desc: 'Trigger an asynchronous ETL pipeline run with optional runtime parameters.',
+        code: `curl -X POST https://api.dataforge.io/v2/pipelines/orders_daily_etl/runs \\\n  -H "Authorization: Bearer df_live_8a2f91c4e0..." \\\n  -H "Content-Type: application/json" \\\n  -d '{"mode": "incremental"}'`,
+        resp: `{\n  "run_id": "run_98413",\n  "pipeline": "orders_daily_etl",\n  "status": "queued"\n}`
+      },
+      status: {
+        title: 'Pipeline Status API',
+        method: 'GET /v2/runs/{run_id}',
+        desc: 'Poll the execution status, stage durations, and record counts for a pipeline run.',
+        code: `curl -X GET https://api.dataforge.io/v2/runs/run_98412 \\\n  -H "Authorization: Bearer df_live_8a2f91c4e0..."`,
+        resp: `{\n  "run_id": "run_98412",\n  "status": "successful",\n  "duration_sec": 102,\n  "records_processed": 482910\n}`
+      }
+    };
+
+    function selectDoc(key, btn) {
+      document.querySelectorAll('.doc-nav').forEach(b => {
+        b.className = 'doc-nav text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer';
+      });
+      btn.className = 'doc-nav text-left px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-md cursor-pointer';
+      const d = docs[key];
+      document.getElementById('doc-title').textContent = d.title;
+      document.getElementById('doc-method').textContent = d.method;
+      document.getElementById('doc-desc').textContent = d.desc;
+      document.getElementById('doc-code').textContent = d.code;
+      document.getElementById('doc-resp').textContent = d.resp;
+    }
+
+    function copySnippet() {
+      showToast('Code snippet copied to clipboard');
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'flex items-center gap-sm px-lg py-md rounded-md border border-border bg-light-surface shadow-lg text-light-on-surface';
+      el.innerHTML = `<span class="material-symbols-outlined text-[18px] text-success">check_circle</span><span class="text-body-sm font-medium">${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+  </script>
+
+
+</body></html>

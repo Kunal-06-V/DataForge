@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataForge — Authentication &amp; Workspace Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#635BFF',
+        'brand-secondary': '#4338CA',
+        'primary-tint': '#F2EFFF',
+        'primary-tint-hover': '#E2DFFF',
+        'on-primary-tint': '#1D00A5',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#472A00',
+        'danger': '#DC2626',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+        'info': '#2563EB',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'light-primary': '#4C42E9',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#4338CA',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Brand Bar with Flow Switcher for Demo -->
+  <header class="bg-light-surface border-b border-border px-xl py-md flex flex-wrap items-center justify-between gap-md">
+    <div class="flex items-center gap-md">
+      <div class="w-8 h-8 rounded bg-brand-primary text-light-on-primary flex items-center justify-center font-headline text-title-sm">
+        <span class="material-symbols-outlined text-[20px]">hub</span>
+      </div>
+      <div>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">DataForge</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted ml-sm hidden sm:inline">Transform Raw Data Into Reliable Intelligence.</span>
+      </div>
+    </div>
+
+    <nav aria-label="Authentication Views" class="flex flex-wrap items-center gap-xs bg-light-surface-subtle p-xs rounded border border-border">
+      <button type="button" onclick="switchAuthView(&#39;login&#39;)" id="tab-login" class="px-md py-xs rounded-sm font-label text-label-md bg-light-surface text-light-on-surface shadow-sm transition-colors duration-state-change">Sign In</button>
+      <button type="button" onclick="switchAuthView(&#39;register&#39;)" id="tab-register" class="px-md py-xs rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface/60 transition-colors duration-state-change">Create Account</button>
+      <button type="button" onclick="switchAuthView(&#39;forgot&#39;)" id="tab-forgot" class="px-md py-xs rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface/60 transition-colors duration-state-change">Forgot Password</button>
+      <button type="button" onclick="switchAuthView(&#39;onboarding&#39;)" id="tab-onboarding" class="px-md py-xs rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface/60 transition-colors duration-state-change">Onboarding</button>
+    </nav>
+  </header>
+
+  <!-- Main Centered Auth / Onboarding Container -->
+  <main class="flex-1 flex items-center justify-center p-xl">
+    <!-- LOGIN VIEW -->
+    <section id="view-login" class="w-full max-w-md bg-light-surface border border-border rounded-lg p-2xl shadow-sm">
+      <div class="mb-xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mb-xs">Sign in to DataForge</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Access your ETL pipelines, datasets, and data quality monitors.</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="flex flex-col gap-lg" novalidate>
+        <div class="flex flex-col gap-xs">
+          <label for="login-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work email</label>
+          <input id="login-email" type="email" value="alex.chen@acmedata.io" required class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary" placeholder="name@company.com">
+          <span id="login-email-err" class="hidden text-body-sm text-danger">Enter a valid work email address.</span>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+            <button type="button" onclick="switchAuthView(&#39;forgot&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Forgot password?</button>
+          </div>
+          <div class="relative">
+            <input id="login-password" type="password" value="••••••••••••" required class="w-full px-md py-sm pr-10 rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary" placeholder="Enter your password">
+            <button type="button" onclick="togglePassword(&#39;login-password&#39;, &#39;login-eye&#39;)" aria-label="Show or hide password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-muted hover:text-light-on-surface p-xs">
+              <span id="login-eye" class="material-symbols-outlined text-[18px]">visibility</span>
+            </button>
+          </div>
+          <span id="login-pass-err" class="hidden text-body-sm text-danger">Password must be at least 8 characters.</span>
+        </div>
+
+        <label class="flex items-center gap-sm cursor-pointer">
+          <input type="checkbox" checked class="rounded border-border text-light-primary focus:ring-brand-primary">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Remember me for 30 days</span>
+        </label>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary transition-colors duration-state-change shadow-sm cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in to workspace</span>
+        </button>
+      </form>
+
+      <div class="mt-xl pt-lg border-t border-border text-center">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">New to DataForge?</span>
+        <button type="button" onclick="switchAuthView(&#39;register&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline ml-xs">Create an account</button>
+      </div>
+    </section>
+
+    <!-- REGISTRATION VIEW -->
+    <section id="view-register" class="hidden w-full max-w-md bg-light-surface border border-border rounded-lg p-2xl shadow-sm">
+      <div class="mb-xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mb-xs">Create your DataForge account</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Start building automated ETL pipelines and quality checks.</p>
+      </div>
+
+      <form onsubmit="handleRegister(event)" class="flex flex-col gap-md" novalidate>
+        <div class="flex flex-col gap-xs">
+          <label for="reg-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</label>
+          <input id="reg-name" type="text" required class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary" placeholder="Alex Chen">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="reg-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work email</label>
+          <input id="reg-email" type="email" required class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary" placeholder="alex.chen@company.com">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+          <div class="relative">
+            <input id="reg-password" type="password" required class="w-full px-md py-sm pr-10 rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary" placeholder="Minimum 8 characters">
+            <button type="button" onclick="togglePassword(&#39;reg-password&#39;, &#39;reg-eye&#39;)" aria-label="Show or hide password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-muted hover:text-light-on-surface p-xs">
+              <span id="reg-eye" class="material-symbols-outlined text-[18px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="reg-confirm" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm password</label>
+          <input id="reg-confirm" type="password" required class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary" placeholder="Re-enter password">
+          <span id="reg-err" class="hidden text-body-sm text-danger">Passwords do not match.</span>
+        </div>
+
+        <button type="submit" class="mt-sm w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary transition-colors duration-state-change shadow-sm cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create account</span>
+        </button>
+      </form>
+
+      <div class="mt-xl pt-lg border-t border-border text-center">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Already have an account?</span>
+        <button type="button" onclick="switchAuthView(&#39;login&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline ml-xs">Sign in</button>
+      </div>
+    </section>
+
+    <!-- FORGOT PASSWORD VIEW -->
+    <section id="view-forgot" class="hidden w-full max-w-md bg-light-surface border border-border rounded-lg p-2xl shadow-sm">
+      <div class="mb-xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mb-xs">Reset your password</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Enter your work email and we will send a secure password reset link.</p>
+      </div>
+
+      <form onsubmit="handleForgot(event)" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="forgot-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work email</label>
+          <input id="forgot-email" type="email" required value="alex.chen@acmedata.io" class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary" placeholder="name@company.com">
+        </div>
+
+        <div id="forgot-sent-banner" class="hidden p-md rounded bg-success-container text-on-success-container flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[18px] mt-0.5">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Reset link sent. Check your inbox and follow the instructions within 15 minutes.</span>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary transition-colors duration-state-change shadow-sm cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Send reset link</span>
+        </button>
+      </form>
+
+      <div class="mt-xl pt-lg border-t border-border text-center">
+        <button type="button" onclick="switchAuthView(&#39;login&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline inline-flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span> Back to sign in
+        </button>
+      </div>
+    </section>
+
+    <!-- ONBOARDING WIZARD VIEW -->
+    <section id="view-onboarding" class="hidden w-full max-w-2xl bg-light-surface border border-border rounded-lg p-2xl shadow-sm">
+      <div class="mb-xl">
+        <div class="flex items-center justify-between mb-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">Workspace Setup</span>
+          <span id="onboard-step-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">Step 1 of 4</span>
+        </div>
+        <!-- Step Progress Bar -->
+        <div class="grid grid-cols-4 gap-sm mb-lg">
+          <div id="step-bar-1" class="h-1.5 rounded-full bg-brand-primary"></div>
+          <div id="step-bar-2" class="h-1.5 rounded-full bg-border"></div>
+          <div id="step-bar-3" class="h-1.5 rounded-full bg-border"></div>
+          <div id="step-bar-4" class="h-1.5 rounded-full bg-border"></div>
+        </div>
+        <h1 id="onboard-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mb-xs">Create your workspace</h1>
+        <p id="onboard-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Set up a dedicated environment for your datasets, pipelines, and team members.</p>
+      </div>
+
+      <!-- Step 1: Create Workspace & Organization -->
+      <div id="onboard-step-1" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="ws-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Workspace name</label>
+          <input id="ws-name" type="text" value="Acme Data Platform" class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="org-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Organization name</label>
+          <input id="org-name" type="text" value="Acme Analytics Corp" class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="ws-region" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Data residency region</label>
+          <select id="ws-region" class="w-full px-md py-sm rounded border border-border bg-light-surface text-body-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+            <option>US West (Oregon — us-west-2)</option>
+            <option>US East (Virginia — us-east-1)</option>
+            <option>EU Central (Frankfurt — eu-central-1)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 2: Select Role -->
+      <div id="onboard-step-2" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <button type="button" onclick="selectRole(this, &#39;Data Engineer&#39;)" class="role-card p-lg rounded-md border-2 border-brand-primary bg-primary-tint text-left flex flex-col gap-xs cursor-pointer">
+          <span class="material-symbols-outlined text-[22px] text-light-primary">engineering</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Data Engineer</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Build, schedule, and monitor automated ETL pipelines.</span>
+        </button>
+        <button type="button" onclick="selectRole(this, &#39;Data Analyst&#39;)" class="role-card p-lg rounded-md border border-border bg-light-surface hover:border-brand-primary text-left flex flex-col gap-xs cursor-pointer">
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface-muted">analytics</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Data Analyst</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Clean datasets, validate schemas, and export reports.</span>
+        </button>
+        <button type="button" onclick="selectRole(this, &#39;BI Team Lead&#39;)" class="role-card p-lg rounded-md border border-border bg-light-surface hover:border-brand-primary text-left flex flex-col gap-xs cursor-pointer">
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface-muted">leaderboard</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">BI Team Lead</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Track data quality trends and warehouse readiness.</span>
+        </button>
+        <button type="button" onclick="selectRole(this, &#39;Data Operations&#39;)" class="role-card p-lg rounded-md border border-border bg-light-surface hover:border-brand-primary text-left flex flex-col gap-xs cursor-pointer">
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface-muted">monitor_heart</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Data Operations</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Manage SLAs, job retries, and team access controls.</span>
+        </button>
+      </div>
+
+      <!-- Step 3: Select Primary Use Case -->
+      <div id="onboard-step-3" class="hidden grid grid-cols-1 gap-md">
+        <button type="button" onclick="selectUseCase(this, &#39;Automated ETL Pipelines&#39;)" class="usecase-card p-lg rounded-md border-2 border-brand-primary bg-primary-tint text-left flex items-center justify-between cursor-pointer">
+          <div>
+            <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Automated ETL &amp; Warehouse Sync</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Connect PostgreSQL, REST APIs, and CSVs into scheduled pipelines.</div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-primary">check_circle</span>
+        </button>
+        <button type="button" onclick="selectUseCase(this, &#39;Data Quality &amp; Validation&#39;)" class="usecase-card p-lg rounded-md border border-border bg-light-surface hover:border-brand-primary text-left flex items-center justify-between cursor-pointer">
+          <div>
+            <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Data Validation &amp; Quality Monitoring</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Enforce schema rules, catch duplicates, and score completeness.</div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted">radio_button_unchecked</span>
+        </button>
+        <button type="button" onclick="selectUseCase(this, &#39;Interactive Data Cleaning&#39;)" class="usecase-card p-lg rounded-md border border-border bg-light-surface hover:border-brand-primary text-left flex items-center justify-between cursor-pointer">
+          <div>
+            <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Ad-hoc Cleaning &amp; Transformations</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Standardize dates, impute missing values, and build calculated columns.</div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted">radio_button_unchecked</span>
+        </button>
+      </div>
+
+      <!-- Step 4: Complete Setup -->
+      <div id="onboard-step-4" class="hidden bg-light-background border border-border rounded-md p-xl flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">verified</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Workspace ready to launch</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Review your configuration before entering DataForge.</p>
+          </div>
+        </div>
+        <dl class="grid grid-cols-2 gap-md pt-md border-t border-border">
+          <div>
+            <dt class="text-label-md text-light-on-surface-muted">Workspace</dt>
+            <dd id="summary-ws" class="text-label-lg text-light-on-surface">Acme Data Platform</dd>
+          </div>
+          <div>
+            <dt class="text-label-md text-light-on-surface-muted">Organization</dt>
+            <dd id="summary-org" class="text-label-lg text-light-on-surface">Acme Analytics Corp</dd>
+          </div>
+          <div>
+            <dt class="text-label-md text-light-on-surface-muted">Role</dt>
+            <dd id="summary-role" class="text-label-lg text-light-on-surface">Data Engineer</dd>
+          </div>
+          <div>
+            <dt class="text-label-md text-light-on-surface-muted">Primary Use Case</dt>
+            <dd id="summary-usecase" class="text-label-lg text-light-on-surface">Automated ETL Pipelines</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Wizard Footer -->
+      <div class="mt-2xl pt-lg border-t border-border flex items-center justify-between">
+        <button type="button" id="onboard-back-btn" onclick="prevOnboardStep()" class="invisible px-lg py-sm rounded border border-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer">Back</button>
+        <button type="button" id="onboard-next-btn" onclick="nextOnboardStep()" class="px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary font-label text-label-lg shadow-sm cursor-pointer">Continue</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-sm"></div>
+
+  <script>
+    let currentStep = 1;
+    let selectedRole = 'Data Engineer';
+    let selectedUseCase = 'Automated ETL Pipelines';
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'bg-light-surface border-success text-light-on-surface' : 'bg-light-surface border-danger text-light-on-surface';
+      const icon = type === 'success' ? 'check_circle' : 'error';
+      const iconCls = type === 'success' ? 'text-success' : 'text-danger';
+      el.className = `flex items-center gap-sm px-lg py-md rounded-md border shadow-lg ${cls}`;
+      el.innerHTML = `<span class="material-symbols-outlined text-[18px] ${iconCls}">${icon}</span><span class="text-body-sm font-medium">${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function switchAuthView(view) {
+      ['login', 'register', 'forgot', 'onboarding'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        const tab = document.getElementById('tab-' + v);
+        if (v === view) {
+          tab.className = 'px-md py-xs rounded-sm font-label text-label-md bg-light-surface text-light-on-surface shadow-sm transition-colors duration-state-change';
+        } else {
+          tab.className = 'px-md py-xs rounded-sm font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function togglePassword(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ico = document.getElementById(iconId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        ico.textContent = 'visibility_off';
+      } else {
+        inp.type = 'password';
+        ico.textContent = 'visibility';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const emailErr = document.getElementById('login-email-err');
+      const passErr = document.getElementById('login-pass-err');
+      emailErr.classList.toggle('hidden', email.includes('@'));
+      passErr.classList.toggle('hidden', pass.length >= 8);
+      if (email.includes('@') && pass.length >= 8) {
+        showToast('Signed in as ' + email + '. Workspace ready.');
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('reg-password').value;
+      const p2 = document.getElementById('reg-confirm').value;
+      const err = document.getElementById('reg-err');
+      if (p1 !== p2 || p1.length < 8) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      showToast('Account created. Proceeding to workspace setup.');
+      switchAuthView('onboarding');
+    }
+
+    function handleForgot(e) {
+      e.preventDefault();
+      document.getElementById('forgot-sent-banner').classList.remove('hidden');
+      showToast('Password reset link dispatched.');
+    }
+
+    function selectRole(btn, role) {
+      selectedRole = role;
+      document.querySelectorAll('.role-card').forEach(c => {
+        c.className = 'role-card p-lg rounded-md border border-border bg-light-surface hover:border-brand-primary text-left flex flex-col gap-xs cursor-pointer';
+      });
+      btn.className = 'role-card p-lg rounded-md border-2 border-brand-primary bg-primary-tint text-left flex flex-col gap-xs cursor-pointer';
+    }
+
+    function selectUseCase(btn, uc) {
+      selectedUseCase = uc;
+      document.querySelectorAll('.usecase-card').forEach(c => {
+        c.className = 'usecase-card p-lg rounded-md border border-border bg-light-surface hover:border-brand-primary text-left flex items-center justify-between cursor-pointer';
+        c.querySelector('.material-symbols-outlined').textContent = 'radio_button_unchecked';
+        c.querySelector('.material-symbols-outlined').className = 'material-symbols-outlined text-[20px] text-light-on-surface-muted';
+      });
+      btn.className = 'usecase-card p-lg rounded-md border-2 border-brand-primary bg-primary-tint text-left flex items-center justify-between cursor-pointer';
+      btn.querySelector('.material-symbols-outlined').textContent = 'check_circle';
+      btn.querySelector('.material-symbols-outlined').className = 'material-symbols-outlined text-[20px] text-light-primary';
+    }
+
+    function renderOnboardStep() {
+      const titles = [
+        'Create your workspace',
+        'Select your primary role',
+        'Choose your primary use case',
+        'Complete workspace setup'
+      ];
+      const subs = [
+        'Set up a dedicated environment for your datasets, pipelines, and team members.',
+        'We tailor default templates and monitoring alerts to your workflow.',
+        'Select what you want to configure first in DataForge.',
+        'Review your workspace settings before launching.'
+      ];
+      document.getElementById('onboard-title').textContent = titles[currentStep - 1];
+      document.getElementById('onboard-subtitle').textContent = subs[currentStep - 1];
+      document.getElementById('onboard-step-label').textContent = `Step ${currentStep} of 4`;
+
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('onboard-step-' + i).classList.toggle('hidden', i !== currentStep);
+        document.getElementById('step-bar-' + i).className = i <= currentStep ? 'h-1.5 rounded-full bg-brand-primary' : 'h-1.5 rounded-full bg-border';
+      }
+      document.getElementById('onboard-back-btn').classList.toggle('invisible', currentStep === 1);
+      document.getElementById('onboard-next-btn').textContent = currentStep === 4 ? 'Complete setup' : 'Continue';
+      if (currentStep === 4) {
+        document.getElementById('summary-ws').textContent = document.getElementById('ws-name').value || 'Acme Data Platform';
+        document.getElementById('summary-org').textContent = document.getElementById('org-name').value || 'Acme Analytics Corp';
+        document.getElementById('summary-role').textContent = selectedRole;
+        document.getElementById('summary-usecase').textContent = selectedUseCase;
+      }
+    }
+
+    function nextOnboardStep() {
+      if (currentStep < 4) {
+        currentStep++;
+        renderOnboardStep();
+      } else {
+        showToast('Workspace "' + (document.getElementById('ws-name').value || 'Acme Data Platform') + '" created!');
+      }
+    }
+
+    function prevOnboardStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        renderOnboardStep();
+      }
+    }
+  </script>
+
+
+</body></html>

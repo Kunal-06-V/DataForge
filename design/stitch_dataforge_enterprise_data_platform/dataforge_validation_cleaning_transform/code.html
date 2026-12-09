@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataForge — Validation, Cleaning &amp; Transformations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#635BFF',
+        'brand-secondary': '#4338CA',
+        'primary-tint': '#F2EFFF',
+        'primary-tint-hover': '#E2DFFF',
+        'on-primary-tint': '#1D00A5',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#472A00',
+        'danger': '#DC2626',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+        'info': '#2563EB',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'light-primary': '#4C42E9',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#4338CA',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Sidebar -->
+  <aside class="hidden lg:flex w-64 min-h-[1024px] bg-light-surface border-r border-border flex-col justify-between shrink-0 sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="p-lg border-b border-border flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-brand-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">hub</span></div>
+        <div>
+          <div class="font-title text-title-sm text-light-on-surface">DataForge</div>
+          <div class="font-label text-label-md text-light-on-surface-muted">Enterprise ETL</div>
+        </div>
+      </div>
+      <nav aria-label="Data Management Navigation" class="p-md flex flex-col gap-lg">
+        <div>
+          <div class="px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">Data Management</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="switchPrep(&#39;validation&#39;)" id="nav-validation" class="prep-nav w-full flex items-center gap-md px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">fact_check</span><span>Data Validation</span></button></li>
+            <li><button type="button" onclick="switchPrep(&#39;cleaning&#39;)" id="nav-cleaning" class="prep-nav w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">cleaning_services</span><span>Data Cleaning</span></button></li>
+            <li><button type="button" onclick="switchPrep(&#39;transformations&#39;)" id="nav-transformations" class="prep-nav w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">transform</span><span>Transformations</span></button></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="p-md border-t border-border flex items-center gap-md">
+      <div class="w-8 h-8 rounded-full bg-brand-secondary text-light-on-primary flex items-center justify-center font-label text-label-md">AC</div>
+      <div>
+        <div class="font-label text-label-md text-light-on-surface">Alex Chen</div>
+        <div class="font-body text-body-sm text-light-on-surface-muted">Lead Data Engineer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-border px-xl flex items-center justify-between gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm">
+        <span class="text-light-on-surface-muted">Data Management</span>
+        <span class="material-symbols-outlined text-[16px] text-light-on-surface-muted">chevron_right</span>
+        <span id="prep-crumb" class="font-label text-label-md text-light-on-surface">Data Validation</span>
+      </nav>
+      <div class="flex flex-wrap items-center gap-xs bg-light-surface-subtle p-xs rounded border border-border">
+        <button type="button" onclick="switchPrep(&#39;validation&#39;)" id="seg-validation" class="px-md py-xs rounded-sm font-label text-label-md bg-light-surface text-light-on-surface shadow-sm cursor-pointer">Validation</button>
+        <button type="button" onclick="switchPrep(&#39;cleaning&#39;)" id="seg-cleaning" class="px-md py-xs rounded-sm font-label text-label-md text-light-on-surface cursor-pointer">Cleaning</button>
+        <button type="button" onclick="switchPrep(&#39;transformations&#39;)" id="seg-transformations" class="px-md py-xs rounded-sm font-label text-label-md text-light-on-surface cursor-pointer">Transformations</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-xl pb-24 max-w-[1440px] w-full mx-auto">
+
+      <!-- 1. DATA VALIDATION MODULE -->
+      <section id="sec-validation" class="flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Data Validation</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted">Enforce schema rules, regex constraints, and uniqueness checks on <span class="font-mono text-mono-sm">crm_customers_q4.csv</span>.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="showToast(&#39;Validation rules saved&#39;)" class="px-md py-sm rounded border border-border bg-light-surface font-label text-label-md cursor-pointer">Save Rules</button>
+            <button type="button" onclick="showToast(&#39;Validation completed: 142,880 rows checked&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary font-label text-label-md cursor-pointer">Run Validation</button>
+          </div>
+        </div>
+
+        <!-- 5 Overview Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-md">
+          <div class="bg-light-surface border border-border rounded-md p-lg"><div class="text-label-md text-light-on-surface-muted">Records Checked</div><div class="font-headline text-headline-md text-light-on-surface tabular-nums mt-xs">142,880</div></div>
+          <div class="bg-light-surface border border-border rounded-md p-lg"><div class="text-label-md text-light-on-surface-muted">Valid Records</div><div class="font-headline text-headline-md text-success tabular-nums mt-xs">141,738</div></div>
+          <div class="bg-light-surface border border-border rounded-md p-lg"><div class="text-label-md text-light-on-surface-muted">Invalid Records</div><div class="font-headline text-headline-md text-danger tabular-nums mt-xs">1,142</div></div>
+          <div class="bg-light-surface border border-border rounded-md p-lg"><div class="text-label-md text-light-on-surface-muted">Duplicate Records</div><div class="font-headline text-headline-md text-warning tabular-nums mt-xs">48</div></div>
+          <div class="bg-light-surface border border-border rounded-md p-lg"><div class="text-label-md text-light-on-surface-muted">Success Rate</div><div class="font-headline text-headline-md text-light-primary tabular-nums mt-xs">99.2%</div></div>
+        </div>
+
+        <!-- Rule Builder -->
+        <div class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col gap-md">
+          <h2 class="font-title text-title-sm text-light-on-surface">Validation Rule Builder</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-md items-end">
+            <div><label class="font-label text-label-md block mb-xs">Column</label><select id="rule-col" class="w-full px-sm py-xs rounded border border-border text-body-sm"><option>email</option><option>mrr_usd</option><option>customer_id</option><option>signup_date</option><option>country_code</option></select></div>
+            <div><label class="font-label text-label-md block mb-xs">Rule Type</label><select id="rule-type" class="w-full px-sm py-xs rounded border border-border text-body-sm"><option>Email Validation</option><option>Required Field</option><option>Number Validation</option><option>Date Validation</option><option>Unique Values</option><option>Minimum Value</option><option>Maximum Value</option><option>String Length</option><option>Regex Validation</option><option>Allowed Values</option></select></div>
+            <div><label class="font-label text-label-md block mb-xs">Condition</label><select id="rule-cond" class="w-full px-sm py-xs rounded border border-border text-body-sm"><option>Matches Pattern</option><option>Greater Than or Equal</option><option>Not Null</option><option>In List</option></select></div>
+            <div><label class="font-label text-label-md block mb-xs">Expected Value</label><input id="rule-val" type="text" value="^[^@]+@[^@]+\.[^@]+$" class="w-full px-sm py-xs rounded border border-border font-mono text-mono-sm"></div>
+            <div><label class="font-label text-label-md block mb-xs">Severity</label><select id="rule-sev" class="w-full px-sm py-xs rounded border border-border text-body-sm"><option>Error</option><option>Warning</option><option>Information</option></select></div>
+            <button type="button" onclick="addValidationRule()" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-brand-secondary cursor-pointer h-9">Add Rule</button>
+          </div>
+        </div>
+
+        <!-- Validation Results Table -->
+        <div class="bg-light-surface border border-border rounded-md overflow-hidden shadow-sm">
+          <div class="p-lg border-b border-border flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 class="font-title text-title-sm text-light-on-surface mr-md">Validation Results</h2>
+              <button type="button" onclick="filterValResults(&#39;all&#39;)" class="px-sm py-xs rounded border border-border text-label-md bg-light-background cursor-pointer">All</button>
+              <button type="button" onclick="filterValResults(&#39;Error&#39;)" class="px-sm py-xs rounded border border-border text-label-md text-danger cursor-pointer">Error</button>
+              <button type="button" onclick="filterValResults(&#39;Warning&#39;)" class="px-sm py-xs rounded border border-border text-label-md text-warning cursor-pointer">Warning</button>
+              <button type="button" onclick="filterValResults(&#39;Information&#39;)" class="px-sm py-xs rounded border border-border text-label-md text-info cursor-pointer">Info</button>
+            </div>
+            <div class="flex items-center gap-sm">
+              <button type="button" onclick="showToast(&#39;Exported validation_errors.csv&#39;)" class="px-md py-xs rounded border border-border font-label text-label-md cursor-pointer">Export Errors</button>
+              <button type="button" onclick="switchPrep(&#39;cleaning&#39;)" class="px-md py-xs rounded bg-primary-tint text-on-primary-tint font-label text-label-md cursor-pointer">Fix Issues</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead>
+                <tr class="bg-light-background border-b border-border text-light-on-surface-muted font-label text-label-md uppercase">
+                  <th class="px-lg py-md">Row #</th>
+                  <th class="px-lg py-md">Column</th>
+                  <th class="px-lg py-md">Invalid Value</th>
+                  <th class="px-lg py-md">Validation Rule</th>
+                  <th class="px-lg py-md">Error Message</th>
+                  <th class="px-lg py-md">Severity</th>
+                </tr>
+              </thead>
+              <tbody id="val-results-body" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DATA CLEANING MODULE (3-Panel Workspace) -->
+      <section id="sec-cleaning" class="hidden flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Data Cleaning Studio</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted">Apply interactive cleaning operations with live before-and-after previews.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="showToast(&#39;Undid last cleaning step&#39;)" class="px-md py-sm rounded border border-border bg-light-surface font-label text-label-md cursor-pointer">Undo</button>
+            <button type="button" onclick="showToast(&#39;Reset cleaning preview&#39;)" class="px-md py-sm rounded border border-border bg-light-surface font-label text-label-md cursor-pointer">Reset</button>
+            <button type="button" onclick="showToast(&#39;Applied cleaning changes to 3,812 rows&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Apply Changes</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+          <!-- Left Panel: 10 Operations -->
+          <div class="lg:col-span-3 bg-light-surface border border-border rounded-md p-md flex flex-col gap-xs">
+            <div class="px-sm py-xs font-label text-label-sm text-light-on-surface-muted uppercase">Available Operations</div>
+            <button type="button" onclick="selectCleanOp(this, &#39;Handle Missing Values&#39;)" class="clean-op text-left px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-md cursor-pointer">Handle Missing Values</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Remove Duplicates&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Remove Duplicates</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Trim Whitespace&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Trim Whitespace</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Standardize Text&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Standardize Text</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Convert Data Types&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Convert Data Types</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Normalize Dates&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Normalize Dates</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Remove Special Characters&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Remove Special Characters</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Replace Values&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Replace Values</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Filter Rows&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Filter Rows</button>
+            <button type="button" onclick="selectCleanOp(this, &#39;Remove Columns&#39;)" class="clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Remove Columns</button>
+          </div>
+
+          <!-- Center Panel: Before & After Preview -->
+          <div class="lg:col-span-6 bg-light-surface border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="p-md border-b border-border flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface">Dataset Preview</span>
+              <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums">3,812 affected records</span>
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse font-mono text-mono-sm">
+                <thead>
+                  <tr class="bg-light-background border-b border-border text-light-on-surface-muted">
+                    <th class="px-md py-sm">customer_id</th>
+                    <th class="px-md py-sm">phone_number (Before)</th>
+                    <th class="px-md py-sm">phone_number (After)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr><td class="px-md py-sm">cus_9012</td><td class="px-md py-sm text-danger">NULL</td><td class="px-md py-sm text-success">N/A</td></tr>
+                  <tr><td class="px-md py-sm">cus_9013</td><td class="px-md py-sm">+1-415-555-0192</td><td class="px-md py-sm">+1-415-555-0192</td></tr>
+                  <tr><td class="px-md py-sm">cus_9014</td><td class="px-md py-sm text-danger">NULL</td><td class="px-md py-sm text-success">N/A</td></tr>
+                  <tr><td class="px-md py-sm">cus_9015</td><td class="px-md py-sm">+44-20-7946-0958</td><td class="px-md py-sm">+44-20-7946-0958</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Panel: Operation Configuration -->
+          <div class="lg:col-span-3 bg-light-surface border border-border rounded-md p-lg flex flex-col gap-md">
+            <h2 id="clean-op-title" class="font-title text-title-sm text-light-on-surface">Handle Missing Values</h2>
+            <div>
+              <label class="font-label text-label-md block mb-xs">Target Column</label>
+              <select class="w-full px-sm py-xs rounded border border-border text-body-sm"><option>phone_number</option><option>mrr_usd</option><option>company_size</option></select>
+            </div>
+            <div>
+              <label class="font-label text-label-md block mb-xs">Strategy</label>
+              <select class="w-full px-sm py-xs rounded border border-border text-body-sm">
+                <option>Fill with custom value</option>
+                <option>Remove rows</option>
+                <option>Fill with mean</option>
+                <option>Fill with median</option>
+                <option>Fill with mode</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-label text-label-md block mb-xs">Custom Value</label>
+              <input type="text" value="N/A" class="w-full px-sm py-xs rounded border border-border font-mono text-mono-sm">
+            </div>
+            <button type="button" onclick="showToast(&#39;Preview updated: 3,812 rows affected&#39;)" class="mt-auto w-full py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Preview Changes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TRANSFORMATION MODULE -->
+      <section id="sec-transformations" class="hidden flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Transformation Builder</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted">Compose ordered calculated columns, joins, filters, and aggregations.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="showToast(&#39;Transformation recipe saved&#39;)" class="px-md py-sm rounded border border-border bg-light-surface font-label text-label-md cursor-pointer">Save Transformation</button>
+            <button type="button" onclick="showToast(&#39;Executed 3 transformations on 142,880 rows&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Execute</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+          <!-- Left: Available Operations -->
+          <div class="lg:col-span-3 bg-light-surface border border-border rounded-md p-md flex flex-col gap-xs">
+            <div class="px-sm py-xs font-label text-label-sm text-light-on-surface-muted uppercase">Operations</div>
+            <button type="button" onclick="addTransformStep(&#39;Create Calculated Column&#39;)" class="text-left px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-md cursor-pointer">+ Create Calculated Column</button>
+            <button type="button" onclick="addTransformStep(&#39;Rename Column&#39;)" class="text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">+ Rename Column</button>
+            <button type="button" onclick="addTransformStep(&#39;Filter Rows&#39;)" class="text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">+ Filter Rows</button>
+            <button type="button" onclick="addTransformStep(&#39;Sort Data&#39;)" class="text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">+ Sort Data</button>
+            <button type="button" onclick="addTransformStep(&#39;Group By &amp; Aggregate&#39;)" class="text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">+ Group By / Aggregate</button>
+            <button type="button" onclick="addTransformStep(&#39;Join Datasets&#39;)" class="text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">+ Join Datasets</button>
+            <button type="button" onclick="addTransformStep(&#39;Merge / Split Columns&#39;)" class="text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">+ Merge / Split Columns</button>
+            <button type="button" onclick="addTransformStep(&#39;Change Data Types&#39;)" class="text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">+ Change Data Types</button>
+          </div>
+
+          <!-- Center: Visual Sequence -->
+          <div class="lg:col-span-5 bg-light-surface border border-border rounded-md p-lg flex flex-col gap-md">
+            <h2 class="font-title text-title-sm text-light-on-surface">Transformation Sequence</h2>
+            <div id="transform-seq" class="flex flex-col gap-sm">
+              <div class="p-md rounded border-2 border-brand-primary bg-primary-tint flex items-center justify-between">
+                <div><div class="font-label text-label-md text-light-on-surface">1. Create Calculated Column</div><div class="font-mono text-mono-sm text-light-on-surface-muted">total_revenue = quantity * price</div></div>
+                <span class="material-symbols-outlined text-[18px] text-light-primary">drag_indicator</span>
+              </div>
+              <div class="p-md rounded border border-border bg-light-background flex items-center justify-between">
+                <div><div class="font-label text-label-md text-light-on-surface">2. Filter Rows</div><div class="font-mono text-mono-sm text-light-on-surface-muted">status == &#34;completed&#34;</div></div>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted">drag_indicator</span>
+              </div>
+              <div class="p-md rounded border border-border bg-light-background flex items-center justify-between">
+                <div><div class="font-label text-label-md text-light-on-surface">3. Group By &amp; Aggregate</div><div class="font-mono text-mono-sm text-light-on-surface-muted">GROUP BY region · SUM(total_revenue)</div></div>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted">drag_indicator</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Formula Builder -->
+          <div class="lg:col-span-4 bg-light-surface border border-border rounded-md p-lg flex flex-col gap-md">
+            <h2 class="font-title text-title-sm text-light-on-surface">Configure Calculated Column</h2>
+            <div>
+              <label class="font-label text-label-md block mb-xs">New Column Name</label>
+              <input type="text" value="total_revenue" class="w-full px-sm py-xs rounded border border-border font-mono text-mono-sm">
+            </div>
+            <div>
+              <label class="font-label text-label-md block mb-xs">Formula Builder</label>
+              <textarea id="formula-box" rows="3" class="w-full px-sm py-xs rounded border border-border font-mono text-mono-sm">quantity * price</textarea>
+              <div class="flex flex-wrap gap-xs mt-xs">
+                <button type="button" onclick="appendFormula(&#39; + &#39;)" class="px-sm py-0.5 rounded border border-border font-mono text-mono-sm hover:bg-light-surface-subtle">+</button>
+                <button type="button" onclick="appendFormula(&#39; - &#39;)" class="px-sm py-0.5 rounded border border-border font-mono text-mono-sm hover:bg-light-surface-subtle">-</button>
+                <button type="button" onclick="appendFormula(&#39; * &#39;)" class="px-sm py-0.5 rounded border border-border font-mono text-mono-sm hover:bg-light-surface-subtle">*</button>
+                <button type="button" onclick="appendFormula(&#39; / &#39;)" class="px-sm py-0.5 rounded border border-border font-mono text-mono-sm hover:bg-light-surface-subtle">/</button>
+                <button type="button" onclick="appendFormula(&#39;quantity&#39;)" class="px-sm py-0.5 rounded bg-light-surface-subtle font-mono text-mono-sm">quantity</button>
+                <button type="button" onclick="appendFormula(&#39;price&#39;)" class="px-sm py-0.5 rounded bg-light-surface-subtle font-mono text-mono-sm">price</button>
+              </div>
+            </div>
+            <div class="p-md rounded bg-light-background border border-border">
+              <div class="font-label text-label-md text-light-on-surface-muted mb-xs">Preview Result (Row 1)</div>
+              <div class="font-mono text-mono-sm text-success">quantity (4) * price (120.00) = 480.00</div>
+            </div>
+            <button type="button" onclick="showToast(&#39;Formula syntax valid&#39;)" class="mt-auto w-full py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Preview Result</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-sm"></div>
+
+  <script>
+    const valRows = [
+      { row: 142, col: 'email', val: 'john.doe@', rule: 'Email Validation', msg: 'Invalid domain format', sev: 'Error' },
+      { row: 891, col: 'mrr_usd', val: '-45.00', rule: 'Minimum Value >= 0', msg: 'Negative revenue value', sev: 'Error' },
+      { row: 1204, col: 'phone_number', val: 'NULL', rule: 'Required Field', msg: 'Missing optional contact', sev: 'Warning' },
+      { row: 2450, col: 'country_code', val: 'uk', rule: 'Uppercase ISO-2', msg: 'Auto-normalized to UK', sev: 'Information' }
+    ];
+
+    function renderValResults(list) {
+      document.getElementById('val-results-body').innerHTML = list.map(r => {
+        const badge = r.sev === 'Error' ? 'bg-danger-container text-on-danger-container' : r.sev === 'Warning' ? 'bg-warning-container text-on-warning-container' : 'bg-info-container text-on-info-container';
+        return `<tr class="hover:bg-light-background">
+          <td class="px-lg py-md tabular-nums">${r.row}</td>
+          <td class="px-lg py-md font-mono text-mono-sm">${r.col}</td>
+          <td class="px-lg py-md font-mono text-mono-sm text-danger">${r.val}</td>
+          <td class="px-lg py-md">${r.rule}</td>
+          <td class="px-lg py-md text-light-on-surface-muted">${r.msg}</td>
+          <td class="px-lg py-md"><span class="px-sm py-xs rounded-full ${badge} font-label text-label-md">${r.sev}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function filterValResults(sev) {
+      renderValResults(sev === 'all' ? valRows : valRows.filter(r => r.sev === sev));
+    }
+
+    function addValidationRule() {
+      const col = document.getElementById('rule-col').value;
+      const type = document.getElementById('rule-type').value;
+      showToast(`Added ${type} rule on "${col}"`);
+    }
+
+    function selectCleanOp(btn, name) {
+      document.querySelectorAll('.clean-op').forEach(b => {
+        b.className = 'clean-op text-left px-sm py-sm rounded hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer';
+      });
+      btn.className = 'clean-op text-left px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-md cursor-pointer';
+      document.getElementById('clean-op-title').textContent = name;
+    }
+
+    function addTransformStep(name) {
+      const seq = document.getElementById('transform-seq');
+      const count = seq.children.length + 1;
+      const div = document.createElement('div');
+      div.className = 'p-md rounded border border-border bg-light-background flex items-center justify-between';
+      div.innerHTML = `<div><div class="font-label text-label-md text-light-on-surface">${count}. ${name}</div><div class="font-mono text-mono-sm text-light-on-surface-muted">Configured</div></div><span class="material-symbols-outlined text-[18px] text-light-on-surface-muted">drag_indicator</span>`;
+      seq.appendChild(div);
+      showToast(`Added "${name}" to sequence`);
+    }
+
+    function appendFormula(str) {
+      document.getElementById('formula-box').value += str;
+    }
+
+    function switchPrep(sec) {
+      ['validation', 'cleaning', 'transformations'].forEach(s => {
+        document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec);
+        document.getElementById('seg-' + s).className = s === sec
+          ? 'px-md py-xs rounded-sm font-label text-label-md bg-light-surface text-light-on-surface shadow-sm cursor-pointer'
+          : 'px-md py-xs rounded-sm font-label text-label-md text-light-on-surface-muted cursor-pointer';
+        document.getElementById('nav-' + s).className = s === sec
+          ? 'prep-nav w-full flex items-center gap-md px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-lg cursor-pointer'
+          : 'prep-nav w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer';
+      });
+      const titles = { validation: 'Data Validation', cleaning: 'Data Cleaning', transformations: 'Transformations' };
+      document.getElementById('prep-crumb').textContent = titles[sec];
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'flex items-center gap-sm px-lg py-md rounded-md border border-border bg-light-surface shadow-lg text-light-on-surface';
+      el.innerHTML = `<span class="material-symbols-outlined text-[18px] text-success">check_circle</span><span class="text-body-sm font-medium">${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    renderValResults(valRows);
+  </script>
+
+
+</body></html>

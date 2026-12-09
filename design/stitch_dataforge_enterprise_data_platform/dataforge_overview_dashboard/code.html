@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataForge — Overview Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#635BFF',
+        'brand-secondary': '#4338CA',
+        'primary-tint': '#F2EFFF',
+        'primary-tint-hover': '#E2DFFF',
+        'on-primary-tint': '#1D00A5',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#472A00',
+        'danger': '#DC2626',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+        'info': '#2563EB',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'light-primary': '#4C42E9',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#4338CA',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-light-on-background/40 z-30 lg:hidden"></div>
+
+  <!-- Persistent Collapsible Left Sidebar -->
+  <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-border flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <!-- Brand & Workspace Selector -->
+      <div class="p-lg border-b border-border flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-8 h-8 rounded bg-brand-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">hub</span>
+          </div>
+          <div class="sidebar-label min-w-0">
+            <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface truncate">DataForge</div>
+            <div data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted truncate">Enterprise ETL</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleCollapseSidebar()" title="Collapse sidebar" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle cursor-pointer">
+          <span id="collapse-icon" class="material-symbols-outlined text-[18px]">dock_to_right</span>
+        </button>
+      </div>
+
+      <!-- Workspace Switcher -->
+      <div class="px-md py-md border-b border-border sidebar-label">
+        <label for="ws-select" class="sr-only">Workspace</label>
+        <select id="ws-select" onchange="showToast(&#39;Switched workspace to &#39; + this.value)" class="w-full px-sm py-xs rounded border border-border bg-light-background text-label-md text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+          <option>Acme Production</option>
+          <option>Analytics Staging</option>
+          <option>BI Sandbox</option>
+        </select>
+      </div>
+
+      <!-- Navigation Sections -->
+      <nav aria-label="Primary Navigation" class="p-md flex flex-col gap-lg overflow-y-auto">
+        <!-- WORKSPACE -->
+        <div>
+          <div class="sidebar-label px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">Workspace</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="navigateTo(&#39;overview&#39;, this)" title="Overview" class="nav-item active-nav w-full flex items-center gap-md px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">dashboard</span><span class="sidebar-label">Overview</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;datasets&#39;, this)" title="Datasets" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">table_chart</span><span class="sidebar-label">Datasets</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;sources&#39;, this)" title="Data Sources" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">cable</span><span class="sidebar-label">Data Sources</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;pipelines&#39;, this)" title="Pipelines" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">account_tree</span><span class="sidebar-label">Pipelines</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;runs&#39;, this)" title="Pipeline Runs" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">play_circle</span><span class="sidebar-label">Pipeline Runs</span></button></li>
+          </ul>
+        </div>
+
+        <!-- DATA MANAGEMENT -->
+        <div>
+          <div class="sidebar-label px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">Data Management</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="navigateTo(&#39;validation&#39;, this)" title="Data Validation" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">fact_check</span><span class="sidebar-label">Data Validation</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;cleaning&#39;, this)" title="Data Cleaning" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">cleaning_services</span><span class="sidebar-label">Data Cleaning</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;transformations&#39;, this)" title="Transformations" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">transform</span><span class="sidebar-label">Transformations</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;quality&#39;, this)" title="Data Quality" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">verified</span><span class="sidebar-label">Data Quality</span></button></li>
+          </ul>
+        </div>
+
+        <!-- MONITORING -->
+        <div>
+          <div class="sidebar-label px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">Monitoring</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="navigateTo(&#39;jobs&#39;, this)" title="Job Monitor" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">monitoring</span><span class="sidebar-label">Job Monitor</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;history&#39;, this)" title="Execution History" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">history</span><span class="sidebar-label">Execution History</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;reports&#39;, this)" title="Reports" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">summarize</span><span class="sidebar-label">Reports</span></button></li>
+          </ul>
+        </div>
+
+        <!-- SYSTEM -->
+        <div>
+          <div class="sidebar-label px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">System</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="navigateTo(&#39;apikeys&#39;, this)" title="API Keys" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">key</span><span class="sidebar-label">API Keys</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;team&#39;, this)" title="Team Management" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">group</span><span class="sidebar-label">Team Management</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;settings&#39;, this)" title="Settings" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">settings</span><span class="sidebar-label">Settings</span></button></li>
+            <li><button type="button" onclick="navigateTo(&#39;docs&#39;, this)" title="Documentation" class="nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">menu_book</span><span class="sidebar-label">Documentation</span></button></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <!-- User Profile Footer -->
+    <div class="p-md border-t border-border flex items-center gap-md">
+      <div class="w-8 h-8 rounded-full bg-brand-secondary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">AC</div>
+      <div class="sidebar-label min-w-0 flex-1">
+        <div class="font-label text-label-md text-light-on-surface truncate">Alex Chen</div>
+        <div class="font-body text-body-sm text-light-on-surface-muted truncate">Lead Data Engineer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-border px-xl flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <button type="button" onclick="toggleMobileSidebar()" aria-label="Open navigation" class="lg:hidden p-xs rounded text-light-on-surface-muted hover:bg-light-surface-subtle">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm">
+          <span class="text-light-on-surface-muted">Acme Production</span>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-muted">chevron_right</span>
+          <span id="breadcrumb-current" class="font-label text-label-md text-light-on-surface">Overview</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <!-- Global Search & Command Trigger -->
+        <div class="relative hidden md:flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-3">search</span>
+          <input id="global-search" type="text" onfocus="openCommandModal()" placeholder="Search datasets, pipelines..." class="w-64 pl-9 pr-14 py-xs rounded border border-border bg-light-background text-body-sm text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+          <button type="button" onclick="openCommandModal()" class="absolute right-2 px-xs py-0.5 rounded bg-light-surface border border-border font-mono text-mono-sm text-light-on-surface-muted">⌘K</button>
+        </div>
+
+        <button type="button" onclick="openCommandModal()" aria-label="Command search" class="md:hidden p-xs rounded text-light-on-surface-muted hover:bg-light-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+
+        <!-- Notifications -->
+        <div class="relative">
+          <button type="button" onclick="togglePopover(&#39;notif-popover&#39;)" aria-label="Notifications" class="relative p-xs rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-danger"></span>
+          </button>
+          <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 bg-light-surface border border-border rounded-md shadow-lg p-lg z-30">
+            <div class="flex items-center justify-between mb-md">
+              <span class="font-title text-title-sm text-light-on-surface">Notifications</span>
+              <button type="button" onclick="showToast(&#39;All notifications marked read&#39;); togglePopover(&#39;notif-popover&#39;)" class="font-label text-label-md text-light-primary hover:underline">Mark all read</button>
+            </div>
+            <div class="flex flex-col gap-sm text-body-sm">
+              <div class="p-sm rounded bg-danger-container text-on-danger-container">
+                <div class="font-label text-label-md">Pipeline Failed: billing_sync_hourly</div>
+                <div class="text-body-sm opacity-90">Schema mismatch on column invoice_total · 12m ago</div>
+              </div>
+              <div class="p-sm rounded bg-light-background border border-border">
+                <div class="font-label text-label-md text-light-on-surface">Validation Completed: crm_customers</div>
+                <div class="text-light-on-surface-muted">99.2% pass rate (142,880 rows) · 45m ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Help -->
+        <button type="button" onclick="showToast(&#39;Documentation &amp; keyboard shortcuts opened&#39;)" aria-label="Help" class="p-xs rounded text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">help</span>
+        </button>
+
+        <!-- User Dropdown -->
+        <div class="relative">
+          <button type="button" onclick="togglePopover(&#39;user-dropdown&#39;)" class="flex items-center gap-sm pl-sm pr-xs py-xs rounded hover:bg-light-surface-subtle cursor-pointer">
+            <div class="w-7 h-7 rounded-full bg-brand-secondary text-light-on-primary flex items-center justify-center font-label text-label-md">AC</div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted">expand_more</span>
+          </button>
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-light-surface border border-border rounded-md shadow-lg py-xs z-30">
+            <div class="px-md py-sm border-b border-border">
+              <div class="font-label text-label-md text-light-on-surface">Alex Chen</div>
+              <div class="font-body text-body-sm text-light-on-surface-muted">alex.chen@acmedata.io</div>
+            </div>
+            <button type="button" onclick="navigateTo(&#39;settings&#39;); togglePopover(&#39;user-dropdown&#39;)" class="w-full text-left px-md py-sm text-body-sm text-light-on-surface hover:bg-light-surface-subtle flex items-center gap-sm"><span class="material-symbols-outlined text-[16px]">person</span> My Profile</button>
+            <button type="button" onclick="navigateTo(&#39;settings&#39;); togglePopover(&#39;user-dropdown&#39;)" class="w-full text-left px-md py-sm text-body-sm text-light-on-surface hover:bg-light-surface-subtle flex items-center gap-sm"><span class="material-symbols-outlined text-[16px]">manage_accounts</span> Account Settings</button>
+            <button type="button" onclick="navigateTo(&#39;settings&#39;); togglePopover(&#39;user-dropdown&#39;)" class="w-full text-left px-md py-sm text-body-sm text-light-on-surface hover:bg-light-surface-subtle flex items-center gap-sm"><span class="material-symbols-outlined text-[16px]">tune</span> Workspace Settings</button>
+            <button type="button" onclick="openCommandModal(); togglePopover(&#39;user-dropdown&#39;)" class="w-full text-left px-md py-sm text-body-sm text-light-on-surface hover:bg-light-surface-subtle flex items-center gap-sm"><span class="material-symbols-outlined text-[16px]">keyboard</span> Keyboard Shortcuts</button>
+            <div class="border-t border-border mt-xs pt-xs">
+              <button type="button" onclick="showToast(&#39;Signed out of Acme Production&#39;)" class="w-full text-left px-md py-sm text-body-sm text-danger hover:bg-danger-container flex items-center gap-sm"><span class="material-symbols-outlined text-[16px]">logout</span> Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Viewport -->
+    <main class="flex-1 p-xl max-w-[1440px] w-full mx-auto">
+
+      <!-- OVERVIEW VIEW (Default) -->
+      <div id="page-overview" class="flex flex-col gap-xl">
+        <!-- Header -->
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Good morning, Alex</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Here&#39;s what&#39;s happening with your data pipelines.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <select id="date-range-select" onchange="updateDashboardRange(this.value)" class="px-md py-sm rounded border border-border bg-light-surface font-label text-label-md text-light-on-surface focus:border-brand-primary">
+              <option value="7d">Last 7 days</option>
+              <option value="30d" selected>Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+            </select>
+            <button type="button" onclick="refreshDashboard()" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>
+              <span>Refresh</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Exported Executive_Pipeline_Report.pdf&#39;)" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary font-label text-label-md shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Export report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 KPI Cards -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-lg">
+          <!-- KPI 1 -->
+          <article class="bg-light-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted">Total Datasets</span>
+              <div class="w-8 h-8 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">table_chart</span></div>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-datasets" class="font-headline text-headline-lg text-light-on-surface tabular-nums">42</span>
+              <svg width="64" height="24" viewBox="0 0 64 24" class="text-brand-primary"><polyline fill="none" stroke="currentColor" stroke-width="2" points="2,20 14,16 26,18 38,10 50,12 62,4"></polyline></svg>
+            </div>
+            <div class="flex items-center gap-xs text-body-sm">
+              <span class="text-success font-label text-label-md tabular-nums">+8.2%</span>
+              <span class="text-light-on-surface-muted">vs previous period</span>
+            </div>
+          </article>
+
+          <!-- KPI 2 -->
+          <article class="bg-light-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted">Total Pipelines</span>
+              <div class="w-8 h-8 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">account_tree</span></div>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-pipelines" class="font-headline text-headline-lg text-light-on-surface tabular-nums">18</span>
+              <svg width="64" height="24" viewBox="0 0 64 24" class="text-brand-primary"><polyline fill="none" stroke="currentColor" stroke-width="2" points="2,18 16,18 28,14 42,12 52,8 62,6"></polyline></svg>
+            </div>
+            <div class="flex items-center gap-xs text-body-sm">
+              <span class="text-success font-label text-label-md tabular-nums">+12.5%</span>
+              <span class="text-light-on-surface-muted">vs previous period</span>
+            </div>
+          </article>
+
+          <!-- KPI 3 -->
+          <article class="bg-light-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted">Successful Runs</span>
+              <div class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">check_circle</span></div>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-success" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,284</span>
+              <svg width="64" height="24" viewBox="0 0 64 24" class="text-success"><polyline fill="none" stroke="currentColor" stroke-width="2" points="2,19 14,15 28,12 40,14 52,7 62,3"></polyline></svg>
+            </div>
+            <div class="flex items-center gap-xs text-body-sm">
+              <span class="text-success font-label text-label-md tabular-nums">+6.4%</span>
+              <span class="text-light-on-surface-muted">98.9% completion rate</span>
+            </div>
+          </article>
+
+          <!-- KPI 4 -->
+          <article class="bg-light-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted">Failed Runs</span>
+              <div class="w-8 h-8 rounded bg-danger-container text-on-danger-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">error</span></div>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-failed" class="font-headline text-headline-lg text-light-on-surface tabular-nums">14</span>
+              <svg width="64" height="24" viewBox="0 0 64 24" class="text-danger"><polyline fill="none" stroke="currentColor" stroke-width="2" points="2,6 15,10 27,8 40,16 52,14 62,20"></polyline></svg>
+            </div>
+            <div class="flex items-center gap-xs text-body-sm">
+              <span class="text-success font-label text-label-md tabular-nums">-22.1%</span>
+              <span class="text-light-on-surface-muted">fewer errors than prev</span>
+            </div>
+          </article>
+
+          <!-- KPI 5 -->
+          <article class="bg-light-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted">Records Processed</span>
+              <div class="w-8 h-8 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">database</span></div>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-records" class="font-headline text-headline-lg text-light-on-surface tabular-nums">14.82M</span>
+              <svg width="64" height="24" viewBox="0 0 64 24" class="text-brand-primary"><polyline fill="none" stroke="currentColor" stroke-width="2" points="2,21 15,17 28,15 41,9 53,6 62,2"></polyline></svg>
+            </div>
+            <div class="flex items-center gap-xs text-body-sm">
+              <span class="text-success font-label text-label-md tabular-nums">+18.7%</span>
+              <span class="text-light-on-surface-muted">vs previous period</span>
+            </div>
+          </article>
+
+          <!-- KPI 6 -->
+          <article class="bg-light-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted">Avg Data Quality Score</span>
+              <div class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">verified</span></div>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-quality" class="font-headline text-headline-lg text-light-on-surface tabular-nums">96.4%</span>
+              <svg width="64" height="24" viewBox="0 0 64 24" class="text-success"><polyline fill="none" stroke="currentColor" stroke-width="2" points="2,16 14,14 26,12 39,10 51,7 62,5"></polyline></svg>
+            </div>
+            <div class="flex items-center gap-xs text-body-sm">
+              <span class="text-success font-label text-label-md tabular-nums">+1.8%</span>
+              <span class="text-light-on-surface-muted">across 42 datasets</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4 Analytics Charts Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <!-- Chart 1: Pipeline Execution Overview (Line Chart) -->
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">Pipeline Execution Overview</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted">Successful, failed, and running executions</p>
+              </div>
+              <div class="flex items-center gap-md text-label-md">
+                <span class="inline-flex items-center gap-xs text-light-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Success</span>
+                <span class="inline-flex items-center gap-xs text-light-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span>Failed</span>
+                <span class="inline-flex items-center gap-xs text-light-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-brand-primary"></span>Running</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 520 180" class="w-full h-44">
+              <line x1="36" y1="20" x2="500" y2="20" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="65" x2="500" y2="65" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="110" x2="500" y2="110" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="155" x2="500" y2="155" stroke="#E2E8F0"></line>
+              <text x="6" y="24" fill="#64748B" font-size="10">60</text>
+              <text x="6" y="69" fill="#64748B" font-size="10">40</text>
+              <text x="6" y="114" fill="#64748B" font-size="10">20</text>
+              <text x="12" y="159" fill="#64748B" font-size="10">0</text>
+              <polyline fill="none" stroke="#12883E" stroke-width="2.5" points="44,82 120,68 196,74 272,48 348,54 424,36 496,28"></polyline>
+              <polyline fill="none" stroke="#635BFF" stroke-width="2" points="44,132 120,126 196,138 272,122 348,130 424,118 496,124"></polyline>
+              <polyline fill="none" stroke="#DC2626" stroke-width="2" points="44,148 120,144 196,150 272,146 348,151 424,149 496,152"></polyline>
+              <text x="40" y="172" fill="#64748B" font-size="10">Mon</text>
+              <text x="116" y="172" fill="#64748B" font-size="10">Tue</text>
+              <text x="192" y="172" fill="#64748B" font-size="10">Wed</text>
+              <text x="268" y="172" fill="#64748B" font-size="10">Thu</text>
+              <text x="344" y="172" fill="#64748B" font-size="10">Fri</text>
+              <text x="420" y="172" fill="#64748B" font-size="10">Sat</text>
+              <text x="486" y="172" fill="#64748B" font-size="10">Sun</text>
+            </svg>
+          </article>
+
+          <!-- Chart 2: Data Processing Volume (Area Chart) -->
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">Data Processing Volume</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted">Records processed per day (millions)</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary tabular-nums">Peak: 2.41M/day</span>
+            </div>
+            <svg viewBox="0 0 520 180" class="w-full h-44">
+              <line x1="36" y1="20" x2="500" y2="20" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="65" x2="500" y2="65" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="110" x2="500" y2="110" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="155" x2="500" y2="155" stroke="#E2E8F0"></line>
+              <text x="4" y="24" fill="#64748B" font-size="10">3.0M</text>
+              <text x="4" y="69" fill="#64748B" font-size="10">2.0M</text>
+              <text x="4" y="114" fill="#64748B" font-size="10">1.0M</text>
+              <text x="12" y="159" fill="#64748B" font-size="10">0</text>
+              <polygon fill="#F2EFFF" points="44,155 44,108 120,94 196,102 272,72 348,64 424,48 496,34 496,155"></polygon>
+              <polyline fill="none" stroke="#635BFF" stroke-width="2.5" points="44,108 120,94 196,102 272,72 348,64 424,48 496,34"></polyline>
+              <text x="40" y="172" fill="#64748B" font-size="10">Nov 03</text>
+              <text x="192" y="172" fill="#64748B" font-size="10">Nov 17</text>
+              <text x="344" y="172" fill="#64748B" font-size="10">Dec 01</text>
+              <text x="468" y="172" fill="#64748B" font-size="10">Dec 09</text>
+            </svg>
+          </article>
+
+          <!-- Chart 3: Data Quality Trends (Line Chart) -->
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">Data Quality Trends</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted text-balance">Composite completeness &amp; validity score</p>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">96.4% Avg</span>
+            </div>
+            <svg viewBox="0 0 520 180" class="w-full h-44">
+              <line x1="36" y1="20" x2="500" y2="20" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="65" x2="500" y2="65" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="110" x2="500" y2="110" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="155" x2="500" y2="155" stroke="#E2E8F0"></line>
+              <text x="2" y="24" fill="#64748B" font-size="10">100%</text>
+              <text x="6" y="69" fill="#64748B" font-size="10">95%</text>
+              <text x="6" y="114" fill="#64748B" font-size="10">90%</text>
+              <text x="6" y="159" fill="#64748B" font-size="10">85%</text>
+              <polyline fill="none" stroke="#4338CA" stroke-width="2.5" points="44,98 120,84 196,76 272,62 348,58 424,46 496,38"></polyline>
+              <circle cx="496" cy="38" r="4" fill="#4338CA"></circle>
+            </svg>
+          </article>
+
+          <!-- Chart 4: Pipeline Status Distribution (Donut Chart) -->
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col gap-md">
+            <div>
+              <h2 class="font-title text-title-sm text-light-on-surface">Pipeline Status Distribution</h2>
+              <p class="font-body text-body-sm text-light-on-surface-muted">Current state across 18 configured pipelines</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-around gap-lg py-sm">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="54" fill="none" stroke="#E2E8F0" stroke-width="18"></circle>
+                <circle cx="75" cy="75" r="54" fill="none" stroke="#12883E" stroke-width="18" stroke-dasharray="245 339" stroke-dashoffset="0" transform="rotate(-90 75 75)"></circle>
+                <circle cx="75" cy="75" r="54" fill="none" stroke="#635BFF" stroke-width="18" stroke-dasharray="56 339" stroke-dashoffset="-245" transform="rotate(-90 75 75)"></circle>
+                <circle cx="75" cy="75" r="54" fill="none" stroke="#DC2626" stroke-width="18" stroke-dasharray="38 339" stroke-dashoffset="-301" transform="rotate(-90 75 75)"></circle>
+                <text x="75" y="72" text-anchor="middle" fill="#172033" font-size="20" font-weight="700">18</text>
+                <text x="75" y="90" text-anchor="middle" fill="#64748B" font-size="11">Pipelines</text>
+              </svg>
+              <div class="flex flex-col gap-sm text-body-sm">
+                <div class="flex items-center justify-between gap-xl"><span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Active &amp; Healthy</span><span class="font-label text-label-md tabular-nums">13 (72%)</span></div>
+                <div class="flex items-center justify-between gap-xl"><span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-brand-primary"></span>Scheduled / Running</span><span class="font-label text-label-md tabular-nums">3 (17%)</span></div>
+                <div class="flex items-center justify-between gap-xl"><span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span>Attention Needed</span><span class="font-label text-label-md tabular-nums">2 (11%)</span></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Grid: Recent Pipeline Runs Table + Recent Activity Feed -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-lg">
+          <!-- Recent Pipeline Runs Table (2 cols) -->
+          <article class="xl:col-span-2 bg-light-surface border border-border rounded-md overflow-hidden shadow-sm">
+            <div class="p-lg border-b border-border flex items-center justify-between">
+              <h2 class="font-title text-title-sm text-light-on-surface">Recent Pipeline Runs</h2>
+              <button type="button" onclick="navigateTo(&#39;runs&#39;)" class="font-label text-label-md text-light-primary hover:underline cursor-pointer">View all runs</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-background border-b border-border text-light-on-surface-muted font-label text-label-md uppercase">
+                    <th class="px-lg py-md">Pipeline Name</th>
+                    <th class="px-lg py-md">Source Dataset</th>
+                    <th class="px-lg py-md">Records</th>
+                    <th class="px-lg py-md">Duration</th>
+                    <th class="px-lg py-md">Status</th>
+                    <th class="px-lg py-md">Started At</th>
+                    <th class="px-lg py-md text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border text-body-sm">
+                  <tr class="hover:bg-light-background">
+                    <td class="px-lg py-md font-label text-label-md text-light-on-surface">orders_daily_etl</td>
+                    <td class="px-lg py-md text-light-on-surface-muted">pg_orders_prod</td>
+                    <td class="px-lg py-md tabular-nums">482,910</td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">1m 42s</td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Successful</span></td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">07:15 AM</td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openLogsModal(&#39;orders_daily_etl&#39;)" class="font-label text-label-md text-light-primary hover:underline mr-sm">Logs</button>
+                      <button type="button" onclick="showToast(&#39;Viewing details for orders_daily_etl&#39;)" class="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">Details</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-background">
+                    <td class="px-lg py-md font-label text-label-md text-light-on-surface">billing_sync_hourly</td>
+                    <td class="px-lg py-md text-light-on-surface-muted">stripe_invoices_api</td>
+                    <td class="px-lg py-md tabular-nums">19,402</td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">0m 38s</td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-md">Failed</span></td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">07:00 AM</td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="showToast(&#39;Retrying billing_sync_hourly...&#39;)" class="font-label text-label-md text-danger hover:underline mr-sm">Retry</button>
+                      <button type="button" onclick="openLogsModal(&#39;billing_sync_hourly&#39;)" class="font-label text-label-md text-light-primary hover:underline">Logs</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-background">
+                    <td class="px-lg py-md font-label text-label-md text-light-on-surface">crm_customers_enrich</td>
+                    <td class="px-lg py-md text-light-on-surface-muted">crm_customers_q4.csv</td>
+                    <td class="px-lg py-md tabular-nums">142,880</td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">0m 54s</td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">Running</span></td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">07:38 AM</td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openLogsModal(&#39;crm_customers_enrich&#39;)" class="font-label text-label-md text-light-primary hover:underline">Logs</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-background">
+                    <td class="px-lg py-md font-label text-label-md text-light-on-surface">web_events_rollup</td>
+                    <td class="px-lg py-md text-light-on-surface-muted">clickstream_json</td>
+                    <td class="px-lg py-md tabular-nums">2,140,500</td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">4m 11s</td>
+                    <td class="px-lg py-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Successful</span></td>
+                    <td class="px-lg py-md tabular-nums text-light-on-surface-muted">06:30 AM</td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openLogsModal(&#39;web_events_rollup&#39;)" class="font-label text-label-md text-light-primary hover:underline mr-sm">Logs</button>
+                      <button type="button" onclick="showToast(&#39;Viewing details for web_events_rollup&#39;)" class="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">Details</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Recent Activity Feed -->
+          <article class="bg-light-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <h2 class="font-title text-title-sm text-light-on-surface">Recent Activity</h2>
+            <ul class="flex flex-col gap-md text-body-sm">
+              <li class="flex items-start gap-md">
+                <span class="w-7 h-7 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">error</span></span>
+                <div>
+                  <div class="text-light-on-surface"><span class="font-label text-label-md">Processing failed</span> on <span class="font-mono text-mono-sm">billing_sync_hourly</span></div>
+                  <div class="text-light-on-surface-muted">12 minutes ago</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-md">
+                <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">fact_check</span></span>
+                <div>
+                  <div class="text-light-on-surface"><span class="font-label text-label-md">Validation completed</span> for <span class="font-mono text-mono-sm">crm_customers_q4.csv</span></div>
+                  <div class="text-light-on-surface-muted">45 minutes ago</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-md">
+                <span class="w-7 h-7 rounded-full bg-primary-tint text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">play_arrow</span></span>
+                <div>
+                  <div class="text-light-on-surface"><span class="font-label text-label-md">Pipeline executed</span>: <span class="font-mono text-mono-sm">orders_daily_etl</span></div>
+                  <div class="text-light-on-surface-muted">1 hour ago</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-md">
+                <span class="w-7 h-7 rounded-full bg-primary-tint text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">upload_file</span></span>
+                <div>
+                  <div class="text-light-on-surface"><span class="font-label text-label-md">Dataset uploaded</span>: <span class="font-mono text-mono-sm">q4_marketing_spend.xlsx</span></div>
+                  <div class="text-light-on-surface-muted">3 hours ago</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-md">
+                <span class="w-7 h-7 rounded-full bg-light-surface-subtle text-light-on-surface flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">account_tree</span></span>
+                <div>
+                  <div class="text-light-on-surface"><span class="font-label text-label-md">Pipeline created</span> by Maya Patel</div>
+                  <div class="text-light-on-surface-muted">Yesterday at 4:20 PM</div>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <!-- DYNAMIC MODULE VIEW (Shown when clicking any other sidebar item) -->
+      <div id="page-module" class="hidden flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div>
+            <h1 id="module-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Module</h1>
+            <p id="module-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Module description</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="navigateTo(&#39;overview&#39;)" class="px-md py-sm rounded border border-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">Back to Overview</button>
+            <button type="button" id="module-primary-btn" onclick="showToast(&#39;Action triggered in &#39; + document.getElementById(&#39;module-title&#39;).textContent)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary font-label text-label-md shadow-sm cursor-pointer">Primary Action</button>
+          </div>
+        </div>
+        <div id="module-body" class="bg-light-surface border border-border rounded-md p-xl shadow-sm"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Command Search Modal (Cmd+K) -->
+  <div id="command-modal" class="hidden fixed inset-0 z-50 bg-light-on-background/40 flex items-start justify-center pt-24 p-lg">
+    <div class="w-full max-w-lg bg-light-surface border border-border rounded-md shadow-xl overflow-hidden">
+      <div class="p-md border-b border-border flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted">search</span>
+        <input id="cmd-input" type="text" oninput="filterCommands(this.value)" placeholder="Jump to page, dataset, or pipeline..." class="w-full border-0 focus:ring-0 text-body-md text-light-on-surface bg-transparent">
+        <button type="button" onclick="closeCommandModal()" class="text-label-md text-light-on-surface-muted px-xs py-0.5 border border-border rounded">ESC</button>
+      </div>
+      <ul id="cmd-list" class="max-h-72 overflow-y-auto divide-y divide-border text-body-sm">
+        <li><button type="button" onclick="navigateTo(&#39;datasets&#39;); closeCommandModal()" class="w-full text-left px-lg py-md hover:bg-light-background flex items-center justify-between"><span>Datasets — Manage &amp; Upload</span><span class="font-mono text-mono-sm text-light-on-surface-muted">42 items</span></button></li>
+        <li><button type="button" onclick="navigateTo(&#39;pipelines&#39;); closeCommandModal()" class="w-full text-left px-lg py-md hover:bg-light-background flex items-center justify-between"><span>Pipelines — Visual ETL Builder</span><span class="font-mono text-mono-sm text-light-on-surface-muted">18 active</span></button></li>
+        <li><button type="button" onclick="navigateTo(&#39;validation&#39;); closeCommandModal()" class="w-full text-left px-lg py-md hover:bg-light-background flex items-center justify-between"><span>Data Validation — Rule Engine</span><span class="font-mono text-mono-sm text-light-on-surface-muted">Rules</span></button></li>
+        <li><button type="button" onclick="navigateTo(&#39;cleaning&#39;); closeCommandModal()" class="w-full text-left px-lg py-md hover:bg-light-background flex items-center justify-between"><span>Data Cleaning — Interactive Studio</span><span class="font-mono text-mono-sm text-light-on-surface-muted">10 ops</span></button></li>
+        <li><button type="button" onclick="navigateTo(&#39;jobs&#39;); closeCommandModal()" class="w-full text-left px-lg py-md hover:bg-light-background flex items-center justify-between"><span>Job Monitor — Live Queue</span><span class="font-mono text-mono-sm text-light-on-surface-muted">3 running</span></button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Logs Modal -->
+  <div id="logs-modal" class="hidden fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-lg">
+    <div class="w-full max-w-2xl bg-light-surface border border-border rounded-md shadow-xl overflow-hidden">
+      <div class="p-lg border-b border-border flex items-center justify-between">
+        <h3 id="logs-modal-title" class="font-title text-title-sm text-light-on-surface">Execution Logs</h3>
+        <button type="button" onclick="document.getElementById(&#39;logs-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close" class="p-xs rounded text-light-on-surface-muted hover:bg-light-surface-subtle"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <pre class="p-lg bg-light-background font-mono text-mono-sm text-light-on-surface overflow-x-auto leading-relaxed">2026-12-09 07:15:01 [INFO]  Initializing worker pool (4 threads)
+2026-12-09 07:15:04 [INFO]  Connected to source: pg_orders_prod (SSL=require)
+2026-12-09 07:15:18 [INFO]  Extracted 482,910 rows in 14.2s
+2026-12-09 07:15:42 [INFO]  Validation rules passed: 99.8% (964 warnings)
+2026-12-09 07:16:12 [INFO]  Cleaning &amp; transformations applied
+2026-12-09 07:16:43 [INFO]  Loaded 482,910 rows to destination warehouse</pre>
+      <div class="p-md border-t border-border flex justify-end gap-sm">
+        <button type="button" onclick="showToast(&#39;Logs copied to clipboard&#39;)" class="px-md py-xs rounded border border-border bg-light-surface font-label text-label-md text-light-on-surface hover:bg-light-surface-subtle">Copy logs</button>
+        <button type="button" onclick="document.getElementById(&#39;logs-modal&#39;).classList.add(&#39;hidden&#39;)" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-sm"></div>
+
+  <script>
+    let sidebarCollapsed = false;
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'flex items-center gap-sm px-lg py-md rounded-md border border-border bg-light-surface shadow-lg text-light-on-surface';
+      el.innerHTML = `<span class="material-symbols-outlined text-[18px] text-success">check_circle</span><span class="text-body-sm font-medium">${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function toggleCollapseSidebar() {
+      sidebarCollapsed = !sidebarCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('w-64', !sidebarCollapsed);
+      sb.classList.toggle('w-[72px]', sidebarCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', sidebarCollapsed));
+      document.getElementById('collapse-icon').textContent = sidebarCollapsed ? 'dock_to_left' : 'dock_to_right';
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      const isClosed = sb.classList.contains('-translate-x-full');
+      sb.classList.toggle('-translate-x-full', !isClosed);
+      bd.classList.toggle('hidden', !isClosed);
+    }
+
+    function togglePopover(id) {
+      ['notif-popover', 'user-dropdown'].forEach(p => {
+        if (p !== id) document.getElementById(p).classList.add('hidden');
+      });
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function openCommandModal() {
+      document.getElementById('command-modal').classList.remove('hidden');
+      document.getElementById('cmd-input').focus();
+    }
+
+    function closeCommandModal() {
+      document.getElementById('command-modal').classList.add('hidden');
+    }
+
+    function filterCommands(q) {
+      const term = q.toLowerCase();
+      document.querySelectorAll('#cmd-list li').forEach(li => {
+        li.classList.toggle('hidden', !li.textContent.toLowerCase().includes(term));
+      });
+    }
+
+    function openLogsModal(pipeline) {
+      document.getElementById('logs-modal-title').textContent = 'Execution Logs — ' + pipeline;
+      document.getElementById('logs-modal').classList.remove('hidden');
+    }
+
+    function updateDashboardRange(val) {
+      const data = {
+        '7d': { datasets: '42', pipelines: '18', success: '312', failed: '3', records: '3.64M', quality: '97.1%' },
+        '30d': { datasets: '42', pipelines: '18', success: '1,284', failed: '14', records: '14.82M', quality: '96.4%' },
+        '90d': { datasets: '42', pipelines: '18', success: '3,910', failed: '41', records: '44.10M', quality: '95.8%' }
+      }[val];
+      document.getElementById('kpi-datasets').textContent = data.datasets;
+      document.getElementById('kpi-pipelines').textContent = data.pipelines;
+      document.getElementById('kpi-success').textContent = data.success;
+      document.getElementById('kpi-failed').textContent = data.failed;
+      document.getElementById('kpi-records').textContent = data.records;
+      document.getElementById('kpi-quality').textContent = data.quality;
+      showToast('Updated metrics for ' + val);
+    }
+
+    function refreshDashboard() {
+      showToast('Refreshed pipeline telemetry');
+    }
+
+    const moduleCatalog = {
+      datasets: { title: 'Datasets', desc: 'Upload, inspect, validate, clean, and export enterprise datasets.', btn: 'Upload dataset', rows: [['crm_customers_q4.csv', 'CSV', '142,880', '98.4%', 'Ready'], ['orders_2026_ytd.xlsx', 'XLSX', '482,910', '95.1%', 'Ready'], ['clickstream_events.json', 'JSON', '2,140,500', '92.8%', 'Validating']] },
+      sources: { title: 'Data Sources', desc: 'Manage external PostgreSQL databases, REST APIs, and file connectors.', btn: 'Connect source', rows: [['pg_orders_prod', 'PostgreSQL', 'Connected', '2m ago', 'Healthy'], ['stripe_invoices_api', 'REST API', 'Warning', '12m ago', 'Schema Drift'], ['s3_marketing_drop', 'CSV / S3', 'Connected', '1h ago', 'Healthy']] },
+      pipelines: { title: 'Pipelines', desc: 'Design, schedule, and orchestrate automated ETL workflows.', btn: 'Create pipeline', rows: [['orders_daily_etl', 'pg_orders_prod', '99.4%', 'Every 6h', 'Active'], ['billing_sync_hourly', 'stripe_invoices_api', '91.2%', 'Hourly', 'Failed'], ['crm_customers_enrich', 'crm_customers_q4.csv', '98.8%', 'Daily 02:00', 'Active']] },
+      runs: { title: 'Pipeline Runs', desc: 'Inspect execution timelines, stage metrics, and retry failed runs.', btn: 'Trigger run', rows: [['run_98412', 'orders_daily_etl', '482,910', '1m 42s', 'Successful'], ['run_98411', 'billing_sync_hourly', '19,402', '0m 38s', 'Failed'], ['run_98410', 'crm_customers_enrich', '142,880', '0m 54s', 'Running']] },
+      validation: { title: 'Data Validation', desc: 'Configure schema, regex, range, and uniqueness validation rules.', btn: 'Run validation', rows: [['email', 'Email Validation', '0 errors', 'Error', 'Active'], ['order_total', 'Minimum >= 0', '14 errors', 'Error', 'Active'], ['customer_id', 'Unique Values', '3 warnings', 'Warning', 'Active']] },
+      cleaning: { title: 'Data Cleaning', desc: 'Interactive deduplication, null imputation, and text standardization.', btn: 'Apply changes', rows: [['Remove Duplicates', 'customer_id', '1,240 rows', 'Ready'], ['Handle Missing Values', 'phone_number', '3,812 rows', 'Ready'], ['Normalize Dates', 'signup_at', '142,880 rows', 'Applied']] },
+      transformations: { title: 'Transformations', desc: 'Build calculated columns, joins, aggregations, and type casts.', btn: 'Execute transform', rows: [['Calculate total_revenue', 'quantity * price', 'Float64', 'Step 1'], ['Filter Active Accounts', 'status == "active"', 'Boolean', 'Step 2'], ['Group By Region', 'SUM(total_revenue)', 'Aggregate', 'Step 3']] },
+      quality: { title: 'Data Quality', desc: 'Track completeness, accuracy, consistency, uniqueness, and validity.', btn: 'Export quality report', rows: [['crm_customers_q4.csv', 'phone', 'Missing Values', '3,812', 'Warning'], ['billing_invoices', 'tax_id', 'Regex Mismatch', '128', 'Error'], ['orders_2026_ytd.xlsx', 'order_id', 'Duplicates', '42', 'Warning']] },
+      jobs: { title: 'Job Monitor', desc: 'Real-time queue status, worker progress, and job controls.', btn: 'Pause all jobs', rows: [['job_7721', 'ETL Ingestion', 'crm_customers_enrich', 'High', '74%'], ['job_7720', 'Validation', 'orders_daily_etl', 'Normal', '100%'], ['job_7719', 'Export Parquet', 'web_events_rollup', 'Low', 'Queued']] },
+      history: { title: 'Execution History', desc: 'Audit historical pipeline runs across all workspaces.', btn: 'Export CSV', rows: [['run_98412', 'orders_daily_etl', 'Scheduled', '1m 42s', 'Successful'], ['run_98409', 'web_events_rollup', 'Manual', '4m 11s', 'Successful'], ['run_98405', 'crm_customers_enrich', 'API', '1m 05s', 'Successful']] },
+      reports: { title: 'Reports', desc: 'Generate and export Dataset Quality, Pipeline Performance, and Error reports.', btn: 'Generate report', rows: [['Dataset Quality Report', 'Dec 09, 2026', 'PDF / CSV', 'Ready'], ['Pipeline Performance Report', 'Dec 08, 2026', 'XLSX', 'Ready'], ['Error Summary Report', 'Dec 07, 2026', 'PDF', 'Ready']] },
+      apikeys: { title: 'API Keys', desc: 'Manage programmatic access tokens and inspect REST API endpoints.', btn: 'Generate API key', rows: [['prod-etl-runner', 'df_live_••••••••8a2f', 'Read & Execute', '2m ago'], ['bi-export-token', 'df_live_••••••••4c91', 'Read Only', 'Yesterday']] },
+      team: { title: 'Team Management', desc: 'Invite team members and manage RBAC permissions.', btn: 'Invite member', rows: [['Alex Chen', 'alex.chen@acmedata.io', 'Owner', 'Active'], ['Maya Patel', 'maya.patel@acmedata.io', 'Data Engineer', 'Active'], ['Jordan Lee', 'jordan.lee@acmedata.io', 'Analyst', 'Active']] },
+      settings: { title: 'Settings', desc: 'Configure workspace defaults, processing limits, notifications, and security.', btn: 'Save settings', rows: [['Workspace Name', 'Acme Production', 'General'], ['Max File Size', '2,048 MB', 'Processing'], ['Pipeline Failure Alerts', 'Slack + Email', 'Notifications']] },
+      docs: { title: 'Documentation', desc: 'Guides for connectors, validation rules, formula syntax, and REST APIs.', btn: 'Open API Explorer', rows: [['Getting Started', 'Connect PostgreSQL & run your first ETL', '5 min read'], ['Formula Reference', 'Calculated columns & aggregation functions', '8 min read'], ['REST API v2', 'Trigger pipelines & poll run status', 'Reference']] }
+    };
+
+    function navigateTo(key, btnEl) {
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.className = 'nav-item w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface font-label text-label-lg cursor-pointer';
+      });
+      if (btnEl) {
+        btnEl.className = 'nav-item active-nav w-full flex items-center gap-md px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-lg cursor-pointer';
+      }
+
+      if (key === 'overview') {
+        document.getElementById('page-overview').classList.remove('hidden');
+        document.getElementById('page-module').classList.add('hidden');
+        document.getElementById('breadcrumb-current').textContent = 'Overview';
+        return;
+      }
+
+      const mod = moduleCatalog[key];
+      document.getElementById('page-overview').classList.add('hidden');
+      document.getElementById('page-module').classList.remove('hidden');
+      document.getElementById('breadcrumb-current').textContent = mod.title;
+      document.getElementById('module-title').textContent = mod.title;
+      document.getElementById('module-desc').textContent = mod.desc;
+      document.getElementById('module-primary-btn').textContent = mod.btn;
+
+      const rowsHtml = mod.rows.map(r => `<tr class="hover:bg-light-background">${r.map((c, i) => `<td class="px-lg py-md ${i === 0 ? 'font-label text-label-md text-light-on-surface' : 'text-light-on-surface-muted'}">${c}</td>`).join('')}</tr>`).join('');
+      document.getElementById('module-body').innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <tbody class="divide-y divide-border text-body-sm">${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCommandModal();
+      } else if (e.key === 'Escape') {
+        closeCommandModal();
+        document.getElementById('logs-modal').classList.add('hidden');
+      }
+    });
+  </script>
+
+
+</body></html>

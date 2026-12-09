@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataForge — Datasets &amp; Data Sources</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#635BFF',
+        'brand-secondary': '#4338CA',
+        'primary-tint': '#F2EFFF',
+        'primary-tint-hover': '#E2DFFF',
+        'on-primary-tint': '#1D00A5',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#472A00',
+        'danger': '#DC2626',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+        'info': '#2563EB',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'light-primary': '#4C42E9',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#4338CA',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Sidebar (Shell Parity) -->
+  <aside class="hidden lg:flex w-64 min-h-[1024px] bg-light-surface border-r border-border flex-col justify-between shrink-0 sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="p-lg border-b border-border flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-brand-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">hub</span></div>
+        <div>
+          <div class="font-title text-title-sm text-light-on-surface">DataForge</div>
+          <div class="font-label text-label-md text-light-on-surface-muted">Enterprise ETL</div>
+        </div>
+      </div>
+      <nav aria-label="Primary Navigation" class="p-md flex flex-col gap-lg">
+        <div>
+          <div class="px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">Workspace</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="showToast(&#39;Navigating to Overview&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">dashboard</span><span>Overview</span></button></li>
+            <li><button type="button" onclick="switchSection(&#39;listing&#39;)" id="nav-datasets" class="w-full flex items-center gap-md px-sm py-sm rounded bg-primary-tint text-light-primary font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">table_chart</span><span>Datasets</span></button></li>
+            <li><button type="button" onclick="switchSection(&#39;sources&#39;)" id="nav-sources" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">cable</span><span>Data Sources</span></button></li>
+            <li><button type="button" onclick="showToast(&#39;Navigating to Pipelines&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">account_tree</span><span>Pipelines</span></button></li>
+            <li><button type="button" onclick="showToast(&#39;Navigating to Pipeline Runs&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">play_circle</span><span>Pipeline Runs</span></button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="px-sm mb-xs font-label text-label-sm text-light-on-surface-muted uppercase">Data Management</div>
+          <ul class="flex flex-col gap-xs">
+            <li><button type="button" onclick="switchSection(&#39;details&#39;)" id="nav-details" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">fact_check</span><span>Dataset Inspector</span></button></li>
+            <li><button type="button" onclick="showToast(&#39;Opening Data Cleaning&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">cleaning_services</span><span>Data Cleaning</span></button></li>
+            <li><button type="button" onclick="showToast(&#39;Opening Transformations&#39;)" class="w-full flex items-center gap-md px-sm py-sm rounded text-light-on-surface-muted hover:bg-light-surface-subtle font-label text-label-lg cursor-pointer"><span class="material-symbols-outlined text-[19px]">transform</span><span>Transformations</span></button></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="p-md border-t border-border flex items-center gap-md">
+      <div class="w-8 h-8 rounded-full bg-brand-secondary text-light-on-primary flex items-center justify-center font-label text-label-md">AC</div>
+      <div>
+        <div class="font-label text-label-md text-light-on-surface">Alex Chen</div>
+        <div class="font-body text-body-sm text-light-on-surface-muted">Lead Data Engineer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Topbar -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-border px-xl flex items-center justify-between gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm">
+        <span class="text-light-on-surface-muted">Acme Production</span>
+        <span class="material-symbols-outlined text-[16px] text-light-on-surface-muted">chevron_right</span>
+        <span id="crumb-label" class="font-label text-label-md text-light-on-surface">Datasets</span>
+      </nav>
+      <div class="flex flex-wrap items-center gap-xs bg-light-surface-subtle p-xs rounded border border-border">
+        <button type="button" onclick="switchSection(&#39;listing&#39;)" id="seg-listing" class="px-md py-xs rounded-sm font-label text-label-md bg-light-surface text-light-on-surface shadow-sm cursor-pointer">Datasets</button>
+        <button type="button" onclick="switchSection(&#39;details&#39;)" id="seg-details" class="px-md py-xs rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface/60 cursor-pointer">Dataset Details</button>
+        <button type="button" onclick="switchSection(&#39;sources&#39;)" id="seg-sources" class="px-md py-xs rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface/60 cursor-pointer">Data Sources</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-xl max-w-[1440px] w-full mx-auto">
+
+      <!-- 1. DATASETS LISTING -->
+      <section id="sec-listing" class="flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Datasets</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted">Upload, inspect, validate, and export structured enterprise datasets.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button type="button" onclick="switchSection(&#39;sources&#39;)" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">cable</span> Connect Data Source
+            </button>
+            <button type="button" onclick="openModal(&#39;upload-modal&#39;)" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary font-label text-label-md shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">upload_file</span> Upload Dataset
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="bg-light-surface border border-border rounded-md p-lg flex flex-wrap items-center justify-between gap-md">
+          <div class="relative w-full sm:w-72">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input id="ds-search" type="text" oninput="filterDatasets()" placeholder="Search datasets by name or owner..." class="w-full pl-9 pr-3 py-xs rounded border border-border bg-light-background text-body-sm text-light-on-surface focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <select id="ds-format-filter" onchange="filterDatasets()" class="px-md py-xs rounded border border-border bg-light-surface text-body-sm text-light-on-surface">
+              <option value="all">All Formats</option>
+              <option value="CSV">CSV</option>
+              <option value="XLSX">XLSX</option>
+              <option value="JSON">JSON</option>
+              <option value="PostgreSQL">PostgreSQL</option>
+            </select>
+            <select id="ds-status-filter" onchange="filterDatasets()" class="px-md py-xs rounded border border-border bg-light-surface text-body-sm text-light-on-surface">
+              <option value="all">All Statuses</option>
+              <option value="Ready">Ready</option>
+              <option value="Validating">Validating</option>
+              <option value="Issues Found">Issues Found</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Datasets Table -->
+        <div class="bg-light-surface border border-border rounded-md overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-background border-b border-border text-light-on-surface-muted font-label text-label-md uppercase">
+                  <th class="px-lg py-md">Dataset Name</th>
+                  <th class="px-lg py-md">Source Type</th>
+                  <th class="px-lg py-md">Format</th>
+                  <th class="px-lg py-md">Records</th>
+                  <th class="px-lg py-md">Columns</th>
+                  <th class="px-lg py-md">Quality Score</th>
+                  <th class="px-lg py-md">Last Updated</th>
+                  <th class="px-lg py-md">Status</th>
+                  <th class="px-lg py-md text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ds-table-body" class="divide-y divide-border text-body-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DATASET DETAILS (6 Tabs) -->
+      <section id="sec-details" class="hidden flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button type="button" onclick="switchSection(&#39;listing&#39;)" aria-label="Back to Datasets" class="p-xs rounded border border-border bg-light-surface hover:bg-light-surface-subtle cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+            </button>
+            <div>
+              <h1 id="detail-ds-name" class="font-headline text-headline-lg text-light-on-surface">crm_customers_q4.csv</h1>
+              <p class="font-body text-body-sm text-light-on-surface-muted">Uploaded by Alex Chen · 142,880 records · 18 columns · 24.6 MB</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="showToast(&#39;Running validation on crm_customers_q4.csv&#39;)" class="px-md py-sm rounded border border-border bg-light-surface font-label text-label-md text-light-on-surface hover:bg-light-surface-subtle cursor-pointer">Validate</button>
+            <button type="button" onclick="showToast(&#39;Exported crm_customers_q4_clean.csv&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-brand-secondary cursor-pointer">Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="border-b border-border flex flex-wrap gap-lg">
+          <button type="button" onclick="switchDetailTab(&#39;overview&#39;, this)" class="detail-tab pb-md border-b-2 border-brand-primary font-label text-label-lg text-light-primary cursor-pointer">Overview</button>
+          <button type="button" onclick="switchDetailTab(&#39;preview&#39;, this)" class="detail-tab pb-md border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface cursor-pointer">Data Preview</button>
+          <button type="button" onclick="switchDetailTab(&#39;schema&#39;, this)" class="detail-tab pb-md border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface cursor-pointer">Schema</button>
+          <button type="button" onclick="switchDetailTab(&#39;validation&#39;, this)" class="detail-tab pb-md border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface cursor-pointer">Validation</button>
+          <button type="button" onclick="switchDetailTab(&#39;quality&#39;, this)" class="detail-tab pb-md border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface cursor-pointer">Quality</button>
+          <button type="button" onclick="switchDetailTab(&#39;history&#39;, this)" class="detail-tab pb-md border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface cursor-pointer">Processing History</button>
+        </div>
+
+        <!-- Tab: Overview -->
+        <div id="tab-overview" class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <div class="bg-light-surface border border-border rounded-md p-xl shadow-sm">
+            <div class="text-label-md text-light-on-surface-muted mb-xs">Total Records</div>
+            <div class="font-headline text-headline-lg text-light-on-surface tabular-nums">142,880</div>
+          </div>
+          <div class="bg-light-surface border border-border rounded-md p-xl shadow-sm">
+            <div class="text-label-md text-light-on-surface-muted mb-xs">Data Quality Score</div>
+            <div class="font-headline text-headline-lg text-success tabular-nums">98.4%</div>
+          </div>
+          <div class="bg-light-surface border border-border rounded-md p-xl shadow-sm">
+            <div class="text-label-md text-light-on-surface-muted mb-xs">File Size &amp; Created</div>
+            <div class="font-title text-title-sm text-light-on-surface tabular-nums">24.6 MB · Dec 04, 2026</div>
+          </div>
+        </div>
+
+        <!-- Tab: Data Preview (Spreadsheet) -->
+        <div id="tab-preview" class="hidden bg-light-surface border border-border rounded-md overflow-hidden shadow-sm">
+          <div class="p-lg border-b border-border flex flex-wrap items-center justify-between gap-md">
+            <input type="text" oninput="showToast(&#39;Filtering preview rows...&#39;)" placeholder="Search preview rows..." class="px-md py-xs rounded border border-border bg-light-background text-body-sm w-64">
+            <span class="text-body-sm text-light-on-surface-muted tabular-nums">Showing rows 1–5 of 142,880</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse font-mono text-mono-sm">
+              <thead>
+                <tr class="bg-light-background border-b border-border text-light-on-surface-muted">
+                  <th class="px-lg py-sm">customer_id</th>
+                  <th class="px-lg py-sm">full_name</th>
+                  <th class="px-lg py-sm">email</th>
+                  <th class="px-lg py-sm">plan_tier</th>
+                  <th class="px-lg py-sm">mrr_usd</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr><td class="px-lg py-sm">cus_9012</td><td class="px-lg py-sm font-body">Elena Rostova</td><td class="px-lg py-sm">elena@northstar.io</td><td class="px-lg py-sm">Enterprise</td><td class="px-lg py-sm tabular-nums">2,400.00</td></tr>
+                <tr><td class="px-lg py-sm">cus_9013</td><td class="px-lg py-sm font-body">Marcus Vance</td><td class="px-lg py-sm">mvance@finscale.co</td><td class="px-lg py-sm">Growth</td><td class="px-lg py-sm tabular-nums">890.00</td></tr>
+                <tr><td class="px-lg py-sm">cus_9014</td><td class="px-lg py-sm font-body">Priya Nair</td><td class="px-lg py-sm">priya@veridian.ai</td><td class="px-lg py-sm">Enterprise</td><td class="px-lg py-sm tabular-nums">4,200.00</td></tr>
+                <tr><td class="px-lg py-sm">cus_9015</td><td class="px-lg py-sm font-body">Liam O&#39;Connor</td><td class="px-lg py-sm">liam@atlasops.com</td><td class="px-lg py-sm">Starter</td><td class="px-lg py-sm tabular-nums">290.00</td></tr>
+                <tr><td class="px-lg py-sm">cus_9016</td><td class="px-lg py-sm font-body">Hannah Kim</td><td class="px-lg py-sm">hannah@cloudpeak.dev</td><td class="px-lg py-sm">Growth</td><td class="px-lg py-sm tabular-nums">1,150.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Schema -->
+        <div id="tab-schema" class="hidden bg-light-surface border border-border rounded-md overflow-hidden shadow-sm">
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="bg-light-background border-b border-border text-light-on-surface-muted font-label text-label-md uppercase">
+                <th class="px-lg py-md">Column Name</th>
+                <th class="px-lg py-md">Data Type</th>
+                <th class="px-lg py-md">Nullable</th>
+                <th class="px-lg py-md">Unique Values</th>
+                <th class="px-lg py-md">Missing Values</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr><td class="px-lg py-md font-mono text-mono-sm">customer_id</td><td class="px-lg py-md">STRING</td><td class="px-lg py-md">No</td><td class="px-lg py-md tabular-nums">142,880</td><td class="px-lg py-md tabular-nums text-success">0</td></tr>
+              <tr><td class="px-lg py-md font-mono text-mono-sm">email</td><td class="px-lg py-md">STRING</td><td class="px-lg py-md">No</td><td class="px-lg py-md tabular-nums">142,812</td><td class="px-lg py-md tabular-nums text-success">0</td></tr>
+              <tr><td class="px-lg py-md font-mono text-mono-sm">phone_number</td><td class="px-lg py-md">STRING</td><td class="px-lg py-md">Yes</td><td class="px-lg py-md tabular-nums">138,400</td><td class="px-lg py-md tabular-nums text-warning">3,812</td></tr>
+              <tr><td class="px-lg py-md font-mono text-mono-sm">mrr_usd</td><td class="px-lg py-md">FLOAT64</td><td class="px-lg py-md">No</td><td class="px-lg py-md tabular-nums">842</td><td class="px-lg py-md tabular-nums text-success">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab: Validation / Quality / History -->
+        <div id="tab-validation" class="hidden bg-light-surface border border-border rounded-md p-xl shadow-sm">
+          <h3 class="font-title text-title-sm text-light-on-surface mb-sm">Validation Summary</h3>
+          <p class="text-body-md text-light-on-surface-muted">99.2% of records passed all 6 configured schema and regex rules. 1,142 warnings detected in <span class="font-mono text-mono-sm">phone_number</span>.</p>
+        </div>
+        <div id="tab-quality" class="hidden bg-light-surface border border-border rounded-md p-xl shadow-sm">
+          <h3 class="font-title text-title-sm text-light-on-surface mb-sm">Quality Breakdown</h3>
+          <p class="text-body-md text-light-on-surface-muted">Completeness: 97.3% · Accuracy: 99.1% · Uniqueness: 99.9% · Validity: 98.4%</p>
+        </div>
+        <div id="tab-history" class="hidden bg-light-surface border border-border rounded-md p-xl shadow-sm">
+          <h3 class="font-title text-title-sm text-light-on-surface mb-sm">Processing History</h3>
+          <p class="text-body-md text-light-on-surface-muted">Dec 09, 2026 07:38 AM — Enriched via <span class="font-mono text-mono-sm">crm_customers_enrich</span> (142,880 rows).</p>
+        </div>
+      </section>
+
+      <!-- 3. DATA SOURCES MODULE -->
+      <section id="sec-sources" class="hidden flex flex-col gap-xl">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Data Sources</h1>
+          <p class="font-body text-body-md text-light-on-surface-muted">Connect external databases, REST APIs, and structured file uploads.</p>
+        </div>
+
+        <!-- 5 Supported Source Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">csv</span></div>
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">CSV Upload</h2>
+                <p class="text-body-sm text-light-on-surface-muted">Ingest comma-separated files up to 2 GB with automatic delimiter detection.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModal(&#39;upload-modal&#39;)" class="w-full py-xs rounded border border-border bg-light-surface hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Connect</button>
+          </article>
+
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">table_view</span></div>
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">Excel Upload</h2>
+                <p class="text-body-sm text-light-on-surface-muted">Import multi-sheet .xlsx workbooks with schema inference.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModal(&#39;upload-modal&#39;)" class="w-full py-xs rounded border border-border bg-light-surface hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Connect</button>
+          </article>
+
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">data_object</span></div>
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">JSON Upload</h2>
+                <p class="text-body-sm text-light-on-surface-muted">Flatten nested JSON arrays and NDJSON event streams automatically.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModal(&#39;upload-modal&#39;)" class="w-full py-xs rounded border border-border bg-light-surface hover:bg-light-surface-subtle font-label text-label-md text-light-on-surface cursor-pointer">Connect</button>
+          </article>
+
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">storage</span></div>
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">PostgreSQL</h2>
+                <p class="text-body-sm text-light-on-surface-muted">Sync tables and incremental CDC streams from managed Postgres.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModal(&#39;pg-modal&#39;)" class="w-full py-xs rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary font-label text-label-md cursor-pointer">Connect</button>
+          </article>
+
+          <article class="bg-light-surface border border-border rounded-md p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded bg-primary-tint text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">api</span></div>
+              <div>
+                <h2 class="font-title text-title-sm text-light-on-surface">REST API</h2>
+                <p class="text-body-sm text-light-on-surface-muted">Poll paginated JSON endpoints with Bearer, API Key, or OAuth2.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModal(&#39;api-modal&#39;)" class="w-full py-xs rounded bg-light-primary text-light-on-primary hover:bg-brand-secondary font-label text-label-md cursor-pointer">Connect</button>
+          </article>
+        </div>
+
+        <!-- Connected Sources Table -->
+        <div class="bg-light-surface border border-border rounded-md overflow-hidden shadow-sm">
+          <div class="p-lg border-b border-border">
+            <h2 class="font-title text-title-sm text-light-on-surface">Connected Sources</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead>
+                <tr class="bg-light-background border-b border-border text-light-on-surface-muted font-label text-label-md uppercase">
+                  <th class="px-lg py-md">Source Name</th>
+                  <th class="px-lg py-md">Type</th>
+                  <th class="px-lg py-md">Status</th>
+                  <th class="px-lg py-md">Last Sync</th>
+                  <th class="px-lg py-md">Created At</th>
+                  <th class="px-lg py-md text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-light-background">
+                  <td class="px-lg py-md font-label text-label-md text-light-on-surface">pg_orders_prod</td>
+                  <td class="px-lg py-md text-light-on-surface-muted">PostgreSQL</td>
+                  <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Connected</span></td>
+                  <td class="px-lg py-md tabular-nums text-light-on-surface-muted">2m ago</td>
+                  <td class="px-lg py-md tabular-nums text-light-on-surface-muted">Nov 12, 2026</td>
+                  <td class="px-lg py-md text-right">
+                    <button type="button" onclick="showToast(&#39;Connection test passed (18ms)&#39;)" class="font-label text-label-md text-light-primary hover:underline mr-sm">Test</button>
+                    <button type="button" onclick="showToast(&#39;Sync started for pg_orders_prod&#39;)" class="font-label text-label-md text-light-on-surface hover:underline">Sync Now</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-background">
+                  <td class="px-lg py-md font-label text-label-md text-light-on-surface">stripe_invoices_api</td>
+                  <td class="px-lg py-md text-light-on-surface-muted">REST API</td>
+                  <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Rate Limited</span></td>
+                  <td class="px-lg py-md tabular-nums text-light-on-surface-muted">12m ago</td>
+                  <td class="px-lg py-md tabular-nums text-light-on-surface-muted">Nov 28, 2026</td>
+                  <td class="px-lg py-md text-right">
+                    <button type="button" onclick="showToast(&#39;REST API endpoint healthy (200 OK)&#39;)" class="font-label text-label-md text-light-primary hover:underline mr-sm">Test</button>
+                    <button type="button" onclick="showToast(&#39;Sync started for stripe_invoices_api&#39;)" class="font-label text-label-md text-light-on-surface hover:underline">Sync Now</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- UPLOAD DATASET MODAL -->
+  <div id="upload-modal" class="hidden fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-lg">
+    <div class="w-full max-w-lg bg-light-surface border border-border rounded-md shadow-xl p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-sm text-light-on-surface">Upload Dataset</h2>
+        <button type="button" onclick="closeModal(&#39;upload-modal&#39;)" aria-label="Close" class="p-xs rounded text-light-on-surface-muted hover:bg-light-surface-subtle"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div id="dropzone" ondragover="event.preventDefault()" ondrop="handleDrop(event)" class="border-2 border-dashed border-border hover:border-brand-primary rounded-md p-xl text-center bg-light-background flex flex-col items-center gap-sm">
+        <span class="material-symbols-outlined text-[32px] text-light-primary">cloud_upload</span>
+        <div class="font-label text-label-lg text-light-on-surface">Drag and drop your file here</div>
+        <div class="text-body-sm text-light-on-surface-muted">Supported formats: CSV, XLSX, JSON (max 2 GB)</div>
+        <label class="mt-xs px-md py-xs rounded border border-border bg-light-surface font-label text-label-md text-light-on-surface hover:bg-light-surface-subtle cursor-pointer">
+          Browse files <input type="file" accept=".csv,.xlsx,.json" class="hidden" onchange="handleFilePick(this)">
+        </label>
+        <div id="picked-file-name" class="hidden text-label-md text-light-primary font-mono"></div>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label class="font-label text-label-md text-light-on-surface">Dataset name</label>
+        <input id="up-name" type="text" value="q4_revenue_ledger.csv" class="w-full px-md py-sm rounded border border-border text-body-sm">
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label class="font-label text-label-md text-light-on-surface">Description</label>
+        <textarea rows="2" class="w-full px-md py-sm rounded border border-border text-body-sm" placeholder="Optional dataset description..."></textarea>
+      </div>
+      <div id="upload-progress-wrap" class="hidden flex flex-col gap-xs">
+        <div class="flex justify-between text-label-md"><span>Uploading &amp; inferring schema...</span><span id="upload-pct" class="tabular-nums">0%</span></div>
+        <div class="w-full h-2 rounded-full bg-light-surface-subtle overflow-hidden"><div id="upload-bar" class="h-full bg-brand-primary w-0 transition-all"></div></div>
+      </div>
+      <div class="flex justify-end gap-sm pt-sm border-t border-border">
+        <button type="button" onclick="closeModal(&#39;upload-modal&#39;)" class="px-md py-sm rounded border border-border bg-light-surface font-label text-label-md">Cancel</button>
+        <button type="button" onclick="simulateUpload()" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POSTGRESQL MODAL -->
+  <div id="pg-modal" class="hidden fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-lg">
+    <div class="w-full max-w-lg bg-light-surface border border-border rounded-md shadow-xl p-xl flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-sm text-light-on-surface">Connect PostgreSQL</h2>
+        <button type="button" onclick="closeModal(&#39;pg-modal&#39;)" class="p-xs rounded text-light-on-surface-muted"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="grid grid-cols-2 gap-md text-body-sm">
+        <div class="col-span-2"><label class="font-label text-label-md block mb-xs">Connection Name</label><input type="text" value="pg_analytics_replica" class="w-full px-md py-xs rounded border border-border"></div>
+        <div><label class="font-label text-label-md block mb-xs">Host</label><input type="text" value="db.acmedata.internal" class="w-full px-md py-xs rounded border border-border"></div>
+        <div><label class="font-label text-label-md block mb-xs">Port</label><input type="text" value="5432" class="w-full px-md py-xs rounded border border-border"></div>
+        <div><label class="font-label text-label-md block mb-xs">Database</label><input type="text" value="warehouse_prod" class="w-full px-md py-xs rounded border border-border"></div>
+        <div><label class="font-label text-label-md block mb-xs">SSL Mode</label><select class="w-full px-md py-xs rounded border border-border"><option>require</option><option>verify-full</option><option>disable</option></select></div>
+        <div><label class="font-label text-label-md block mb-xs">Username</label><input type="text" value="dataforge_ro" class="w-full px-md py-xs rounded border border-border"></div>
+        <div><label class="font-label text-label-md block mb-xs">Password</label><input type="password" value="••••••••" class="w-full px-md py-xs rounded border border-border"></div>
+      </div>
+      <div class="flex justify-between gap-sm pt-md border-t border-border">
+        <button type="button" onclick="showToast(&#39;PostgreSQL connection verified (14ms)&#39;)" class="px-md py-sm rounded border border-border font-label text-label-md">Test Connection</button>
+        <div class="flex gap-sm">
+          <button type="button" onclick="closeModal(&#39;pg-modal&#39;)" class="px-md py-sm rounded border border-border font-label text-label-md">Cancel</button>
+          <button type="button" onclick="closeModal(&#39;pg-modal&#39;); showToast(&#39;Saved PostgreSQL connection&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Connection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REST API MODAL -->
+  <div id="api-modal" class="hidden fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-lg">
+    <div class="w-full max-w-lg bg-light-surface border border-border rounded-md shadow-xl p-xl flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-sm text-light-on-surface">Connect REST API</h2>
+        <button type="button" onclick="closeModal(&#39;api-modal&#39;)" class="p-xs rounded text-light-on-surface-muted"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="grid grid-cols-2 gap-md text-body-sm">
+        <div class="col-span-2"><label class="font-label text-label-md block mb-xs">Connection Name</label><input type="text" value="hubspot_contacts_v3" class="w-full px-md py-xs rounded border border-border"></div>
+        <div class="col-span-2"><label class="font-label text-label-md block mb-xs">Base URL</label><input type="url" value="https://api.hubapi.com/crm/v3/objects/contacts" class="w-full px-md py-xs rounded border border-border"></div>
+        <div><label class="font-label text-label-md block mb-xs">HTTP Method</label><select class="w-full px-md py-xs rounded border border-border"><option>GET</option><option>POST</option></select></div>
+        <div><label class="font-label text-label-md block mb-xs">Auth Type</label><select class="w-full px-md py-xs rounded border border-border"><option>Bearer Token</option><option>API Key</option><option>OAuth 2.0</option></select></div>
+        <div><label class="font-label text-label-md block mb-xs">API Key / Token</label><input type="password" value="••••••••••••" class="w-full px-md py-xs rounded border border-border"></div>
+        <div><label class="font-label text-label-md block mb-xs">Timeout (sec)</label><input type="number" value="30" class="w-full px-md py-xs rounded border border-border"></div>
+      </div>
+      <div class="flex justify-between gap-sm pt-md border-t border-border">
+        <button type="button" onclick="showToast(&#39;REST API returned 200 OK&#39;)" class="px-md py-sm rounded border border-border font-label text-label-md">Test API</button>
+        <div class="flex gap-sm">
+          <button type="button" onclick="closeModal(&#39;api-modal&#39;)" class="px-md py-sm rounded border border-border font-label text-label-md">Cancel</button>
+          <button type="button" onclick="closeModal(&#39;api-modal&#39;); showToast(&#39;Saved REST API connection&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Connection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-sm"></div>
+
+  <script>
+    const datasets = [
+      { name: 'crm_customers_q4.csv', source: 'File Upload', format: 'CSV', records: '142,880', cols: 18, quality: '98.4%', updated: 'Dec 09, 2026', status: 'Ready' },
+      { name: 'orders_2026_ytd.xlsx', source: 'File Upload', format: 'XLSX', records: '482,910', cols: 24, quality: '95.1%', updated: 'Dec 09, 2026', status: 'Ready' },
+      { name: 'pg_orders_prod', source: 'PostgreSQL', format: 'PostgreSQL', records: '1,920,400', cols: 31, quality: '99.2%', updated: '2m ago', status: 'Ready' },
+      { name: 'clickstream_events.json', source: 'REST API', format: 'JSON', records: '2,140,500', cols: 14, quality: '92.8%', updated: '18m ago', status: 'Validating' },
+      { name: 'billing_invoices_raw.csv', source: 'File Upload', format: 'CSV', records: '64,120', cols: 12, quality: '84.6%', updated: '1h ago', status: 'Issues Found' }
+    ];
+
+    function renderDatasets(list) {
+      const tbody = document.getElementById('ds-table-body');
+      tbody.innerHTML = list.map(d => {
+        const badge = d.status === 'Ready' ? 'bg-success-container text-on-success-container' : d.status === 'Validating' ? 'bg-primary-tint text-on-primary-tint' : 'bg-warning-container text-on-warning-container';
+        return `<tr class="hover:bg-light-background">
+          <td class="px-lg py-md font-label text-label-md text-light-on-surface"><button type="button" onclick="openDatasetDetails('${d.name}')" class="hover:text-light-primary hover:underline cursor-pointer">${d.name}</button></td>
+          <td class="px-lg py-md text-light-on-surface-muted">${d.source}</td>
+          <td class="px-lg py-md font-mono text-mono-sm">${d.format}</td>
+          <td class="px-lg py-md tabular-nums">${d.records}</td>
+          <td class="px-lg py-md tabular-nums">${d.cols}</td>
+          <td class="px-lg py-md tabular-nums font-label text-label-md text-light-on-surface">${d.quality}</td>
+          <td class="px-lg py-md tabular-nums text-light-on-surface-muted">${d.updated}</td>
+          <td class="px-lg py-md"><span class="px-sm py-xs rounded-full ${badge} font-label text-label-md">${d.status}</span></td>
+          <td class="px-lg py-md text-right whitespace-nowrap">
+            <button type="button" onclick="openDatasetDetails('${d.name}')" class="font-label text-label-md text-light-primary hover:underline mr-sm">Details</button>
+            <button type="button" onclick="showToast('Exported ' + '${d.name}')" class="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">Export</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function filterDatasets() {
+      const q = document.getElementById('ds-search').value.toLowerCase();
+      const fmt = document.getElementById('ds-format-filter').value;
+      const st = document.getElementById('ds-status-filter').value;
+      const filtered = datasets.filter(d =>
+        d.name.toLowerCase().includes(q) &&
+        (fmt === 'all' || d.format === fmt) &&
+        (st === 'all' || d.status === st)
+      );
+      renderDatasets(filtered);
+    }
+
+    function switchSection(sec) {
+      ['listing', 'details', 'sources'].forEach(s => {
+        document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec);
+        const seg = document.getElementById('seg-' + s);
+        seg.className = s === sec
+          ? 'px-md py-xs rounded-sm font-label text-label-md bg-light-surface text-light-on-surface shadow-sm cursor-pointer'
+          : 'px-md py-xs rounded-sm font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface cursor-pointer';
+      });
+      const labels = { listing: 'Datasets', details: 'Dataset Details', sources: 'Data Sources' };
+      document.getElementById('crumb-label').textContent = labels[sec];
+    }
+
+    function openDatasetDetails(name) {
+      document.getElementById('detail-ds-name').textContent = name;
+      switchSection('details');
+    }
+
+    function switchDetailTab(tab, btn) {
+      ['overview', 'preview', 'schema', 'validation', 'quality', 'history'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.detail-tab').forEach(b => {
+        b.className = 'detail-tab pb-md border-b-2 border-transparent font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface cursor-pointer';
+      });
+      btn.className = 'detail-tab pb-md border-b-2 border-brand-primary font-label text-label-lg text-light-primary cursor-pointer';
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      const file = e.dataTransfer.files[0];
+      if (file) showPickedFile(file.name);
+    }
+    function handleFilePick(inp) {
+      if (inp.files[0]) showPickedFile(inp.files[0].name);
+    }
+    function showPickedFile(name) {
+      const el = document.getElementById('picked-file-name');
+      el.textContent = name;
+      el.classList.remove('hidden');
+      document.getElementById('up-name').value = name;
+    }
+
+    function simulateUpload() {
+      const wrap = document.getElementById('upload-progress-wrap');
+      const bar = document.getElementById('upload-bar');
+      const pct = document.getElementById('upload-pct');
+      wrap.classList.remove('hidden');
+      let p = 0;
+      const timer = setInterval(() => {
+        p += 25;
+        bar.style.width = p + '%';
+        pct.textContent = p + '%';
+        if (p >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            closeModal('upload-modal');
+            wrap.classList.add('hidden');
+            bar.style.width = '0%';
+            datasets.unshift({ name: document.getElementById('up-name').value || 'new_dataset.csv', source: 'File Upload', format: 'CSV', records: '12,450', cols: 11, quality: '99.0%', updated: 'Just now', status: 'Ready' });
+            renderDatasets(datasets);
+            showToast('Dataset uploaded and schema inferred');
+          }, 300);
+        }
+      }, 150);
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'flex items-center gap-sm px-lg py-md rounded-md border border-border bg-light-surface shadow-lg text-light-on-surface';
+      el.innerHTML = `<span class="material-symbols-outlined text-[18px] text-success">check_circle</span><span class="text-body-sm font-medium">${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    renderDatasets(datasets);
+  </script>
+
+
+</body></html>

@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+*.pyc
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+var/
+.DS_Store
+celerybeat-schedule*
